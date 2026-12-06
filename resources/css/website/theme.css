@@ -1,5 +1,4 @@
-﻿
-/*
+﻿/*
 |--------------------------------------------------------------------------
 | VedicInsight — Global Theme Foundation
 |--------------------------------------------------------------------------
@@ -14,6 +13,7 @@
 @import "./themes/ivory-maroon.css";
 
 /* Map theme variables to Tailwind CSS v4 utilities */
+/* stylelint-disable-next-line at-rule-no-unknown */
 @theme inline {
     /* Background colors */
     --color-page: var(--vi-page);
