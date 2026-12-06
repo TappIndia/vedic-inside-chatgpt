@@ -6,7 +6,7 @@ This prompt establishes the permanent frontend design and development rules. It 
 
 The visual reference is the supplied image:
 
-`docs/04-design/mockup/VedicInsight Astrology Website Mockup.png`
+`docs/02-design/references/VedicInsight Astrology Website Mockup.png`
 
 Use this image as the primary visual reference for the website's appearance and design language.
 
@@ -58,20 +58,22 @@ Avoid:
 - Repetitive card designs.
 - Cheap-looking gradients or effects.
 
-## 3. Approved Colour Palette
+## 3. Global Theme System and Default Palette
 
-Use these brand colours consistently:
+VedicInsight must use a theme-ready design system. The initial active theme is **Midnight & Gold**, based on the approved brand direction and supplied website mockup.
 
-| Colour | Hex |
-|---|---|
-| Midnight Navy | #0B1220 |
-| Royal Blue | #14233B |
-| Antique Gold | #C5A15B |
-| Champagne Gold | #E5CC91 |
-| Warm Ivory | #F7F3EA |
-| Muted Beige | #B9B2A5 |
+Default theme palette:
 
-Guidelines:
+| Token | Colour | Hex |
+|---|---|---|
+| Page background | Midnight Navy | #0B1220 |
+| Primary surface | Royal Blue | #14233B |
+| Accent | Antique Gold | #C5A15B |
+| Highlight | Champagne Gold | #E5CC91 |
+| Primary text | Warm Ivory | #F7F3EA |
+| Secondary text | Muted Beige | #B9B2A5 |
+
+Guidelines for the default theme:
 
 - Midnight navy and royal blue are the primary surfaces.
 - Antique gold is used for borders, icons and decorative details.
@@ -79,14 +81,16 @@ Guidelines:
 - Warm ivory is used selectively for contrast.
 - Muted beige is used for secondary text.
 
-You may use carefully selected intermediate shades and gradients derived from this palette, provided the overall brand identity remains consistent.
+These values define the initial theme, not hardcoded colours for every component. All theme-dependent styling must consume semantic CSS custom properties supplied by the active theme. Carefully selected intermediate shades and gradients are allowed when they remain consistent with the active theme.
 
 ## 4. Typography
 
-Use:
+The initial theme uses:
 
 - **Headings:** Cormorant Garamond.
 - **Body:** Inter.
+
+Typography must be exposed through semantic theme tokens (for example, heading and body font-family variables), so a future theme can adjust typography centrally if required. Do not hardcode font-family choices repeatedly inside individual components or sections.
 
 Headings should feel elegant, refined and premium.
 
@@ -173,6 +177,7 @@ This is an important project requirement.
 - Do not place section-specific CSS in `website.css`, `theme.css` or another shared stylesheet.
 - Do not modify global CSS files for individual section designs.
 - Use Tailwind utility classes where appropriate.
+- Use semantic theme variables for all theme-dependent values (colours, typography, borders, shadows and surfaces); do not hardcode the default palette into section styles.
 - Use custom CSS for advanced styling, decorative effects, animations, responsive adjustments and other section-specific requirements.
 - Scope custom CSS with a unique section prefix to prevent styles leaking into other sections.
 - Avoid generic selectors that could unintentionally affect other sections.
@@ -191,7 +196,115 @@ This is an important project requirement.
 
 Genuinely shared functionality may use the existing global JavaScript architecture, but do not move ordinary section-specific code into shared files.
 
-## 8. Section Independence
+## 8. Admin-Controlled Global Theme Architecture
+
+The website must support multiple selectable visual themes, managed centrally by an authenticated administrator through the future CodeIgniter admin panel.
+
+**Theme selection is administrator-controlled globally.** Public visitors must not receive a theme selector and must not be able to change the site's active theme independently.
+
+### Required behaviour
+
+1. Provide a centrally managed library of theme presets.
+2. Allow an authorized administrator to preview a theme before activation.
+3. Allow the administrator to activate one global theme.
+4. Persist the active theme selection in the database so it survives requests, sessions and deployments.
+5. Apply the active theme consistently across all public pages and shared components.
+6. Provide a safe default theme (`midnight-gold`) if the configured theme is missing, invalid or unavailable.
+7. Allow additional themes to be added without rewriting page markup or individual section styles.
+8. Keep preview mode separate from the live active theme. An unactivated preview must not change what ordinary public visitors see.
+9. Validate theme identifiers against the registered theme library. Never accept arbitrary CSS, file paths or CSS variable values from a public request.
+10. Restrict theme management and activation to authenticated administrators with the appropriate permission.
+
+### Theme preset examples
+
+The theme library should be designed to accommodate palettes such as:
+
+- Midnight & Gold (initial default).
+- Navy & Emerald.
+- Emerald & Gold.
+- Emerald Night.
+- Royal Indigo & Saffron.
+- Deep Maroon & Gold.
+- Forest & Gold.
+- Ivory & Maroon (light).
+
+These are examples of supported preset directions, not a requirement to activate or expose every preset at launch. The initial live theme remains Midnight & Gold unless an administrator changes it.
+
+### Theme tokens
+
+Each theme must define a consistent set of semantic design tokens using CSS custom properties. At minimum, plan for:
+
+- Page and section backgrounds.
+- Primary, secondary and elevated card surfaces.
+- Primary, secondary and muted text.
+- Accent and accent-highlight colours.
+- Borders and dividers.
+- Interactive hover, focus, active and disabled states.
+- Heading and body font families.
+- Shared shadow, radius and transition tokens where theme variation is appropriate.
+- Any additional tokens required by the component library.
+
+Components must consume semantic tokens rather than refer directly to a named palette. For example, a card should use the semantic card-surface token, not a hardcoded navy or emerald value. This allows the same component to work with dark and light themes.
+
+### Recommended project structure
+
+Use the existing project conventions and evolve them toward a structure similar to:
+
+```text
+resources/
+└── css/
+    └── website/
+        ├── website.css
+        ├── theme.css                 # Shared semantic token mappings / theme entry
+        └── themes/
+            ├── midnight-gold.css
+            ├── navy-emerald.css
+            ├── emerald-gold.css
+            ├── emerald-night.css
+            ├── royal-indigo-saffron.css
+            ├── deep-maroon-gold.css
+            ├── forest-gold.css
+            └── ivory-maroon.css
+```
+
+The exact loading strategy may be refined during implementation, but theme definitions must remain centralized and must not be duplicated across section views. Do not create all example theme files immediately unless the implementation task calls for them.
+
+### Tailwind CSS v4 integration
+
+- Continue using the installed Tailwind CSS v4 CLI build process.
+- Do not use Tailwind CDN, the Tailwind v3 JavaScript configuration shown in external examples, or a second CSS framework.
+- Use CSS-first Tailwind v4 configuration and map Tailwind utilities to semantic CSS variables where useful.
+- Dynamic theme values must be applied through validated theme attributes/classes and CSS custom properties, not by generating arbitrary utility class names at runtime.
+- Ensure the compiled stylesheet includes all required theme definitions and semantic token mappings.
+
+### CodeIgniter integration
+
+- Keep the active theme identifier in persistent application data managed through the admin settings/theme-management functionality.
+- Resolve the active theme centrally in the shared public layout or a dedicated theme service/helper; do not query the database separately from every section.
+- Expose only the validated active theme identifier to the public layout, for example as a controlled `data-theme` attribute on the root HTML element.
+- Load the matching registered theme stylesheet or theme definition through the shared layout.
+- Cache theme settings where appropriate, and ensure activation invalidates or refreshes the relevant cache.
+- Keep admin preview isolated from the public active theme, using an authenticated and permission-checked preview flow.
+- Do not hardcode the active theme in individual PHP views.
+
+### Component and section compatibility
+
+- All shared UI components and all homepage sections must be theme-aware.
+- Use semantic tokens for text, backgrounds, borders, icons, decorative details, focus rings and interactive states.
+- A light theme must remain readable and accessible; do not assume every theme has a dark background or light text.
+- Avoid embedding palette-specific colours in SVG markup, inline styles or JavaScript. Use `currentColor`, CSS variables or semantic classes where practical.
+- Section-specific CSS must remain inside its own PHP view as required by the independent section architecture, but it must consume the shared theme tokens.
+- The global theme system belongs in the shared design foundation; individual sections must not define their own competing global theme systems.
+
+### Theme preview and activation safety
+
+- Previewing a theme must not silently activate it.
+- Activation must be an explicit administrator action.
+- If a theme stylesheet or definition fails to load, the site must retain a usable fallback theme.
+- Theme switching must not alter page content, service configuration, pricing, routes, language settings or other business data.
+- Theme selection is a presentation setting only.
+
+## 9. Section Independence
 
 Each section must be independently maintainable.
 
@@ -212,7 +325,7 @@ Do not create a complete HTML document inside a section file.
 
 A section must not contain duplicate `<html>`, `<head>` or `<body>` elements.
 
-## 9. Layout and Spacing
+## 10. Layout and Spacing
 
 Maintain a consistent premium layout system.
 
@@ -230,7 +343,7 @@ Avoid unnecessary empty space and overly compressed content.
 
 Every section should feel like part of the same website while retaining its own visual personality.
 
-## 10. Buttons and Interactive Elements
+## 11. Buttons and Interactive Elements
 
 Buttons should look premium and match the VedicInsight brand.
 
@@ -250,7 +363,7 @@ Provide proper:
 
 Buttons and links must have meaningful destinations or actions. Do not create fake functionality.
 
-## 11. Icons and Decorative Artwork
+## 12. Icons and Decorative Artwork
 
 Use appropriate high-quality icons.
 
@@ -275,7 +388,7 @@ Keep decorative elements behind content and prevent them from intercepting point
 
 Do not use random emoji as substitutes for premium icons.
 
-## 12. Responsive Design
+## 13. Responsive Design
 
 Every section must work on:
 
@@ -296,7 +409,7 @@ Consider:
 
 Do not simply shrink desktop designs to fit mobile screens. Adapt the layout intentionally.
 
-## 13. Accessibility and Performance
+## 14. Accessibility and Performance
 
 Follow good frontend practices:
 
@@ -312,7 +425,7 @@ Follow good frontend practices:
 - Lightweight CSS and JavaScript.
 - Avoid unnecessary layout shifts.
 
-## 14. Content Accuracy
+## 15. Content Accuracy
 
 Never invent:
 
@@ -331,7 +444,7 @@ Use only approved VedicInsight content.
 
 If actual content is unavailable, use neutral development placeholders and clearly identify them as placeholders rather than presenting them as genuine business claims.
 
-## 15. Multilingual Readiness
+## 16. Multilingual Readiness
 
 VedicInsight will support seven languages:
 
@@ -351,7 +464,7 @@ Follow the existing CodeIgniter localization conventions when translation files 
 
 Do not invent incomplete translations or hardcode unnecessary duplicate text.
 
-## 16. Development and Output Rules
+## 17. Development and Output Rules
 
 Whenever a section is requested:
 
@@ -374,7 +487,7 @@ Do not claim that something has been tested or visually verified unless it actua
 
 ## FINAL DESIGN PRINCIPLE
 
-Every VedicInsight section must look like it belongs to one premium, cohesive Vedic astrology brand.
+Every VedicInsight section must look like it belongs to one premium, cohesive Vedic astrology brand, while remaining compatible with the administrator-selected global theme.
 
 However, every section should have its own carefully considered layout, visual composition, decorative treatment and identity.
 
