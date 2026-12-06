@@ -1,0 +1,8 @@
+﻿@import "tailwindcss";
+@import "./theme.css";
+
+/* Scan website PHP views */
+@source "../../../app/Views/**/*.php";
+
+/* Scan website JavaScript */
+@source "../../js/website/**/*.js";
