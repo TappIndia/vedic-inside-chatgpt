@@ -1,0 +1,45 @@
+
+/*
+|--------------------------------------------------------------------------
+| VedicInsight — Deep Maroon & Gold Theme
+|--------------------------------------------------------------------------
+| Alternative global theme preset.
+*/
+
+[data-theme="deep-maroon"] {
+    color-scheme: dark;
+
+    /* Backgrounds */
+    --vi-page: #1B0B10;
+    --vi-section: #291018;
+    --vi-surface: #3C1722;
+    --vi-surface-elevated: #4A202D;
+
+    /* Text */
+    --vi-text-primary: #FAF6EC;
+    --vi-text-secondary: #D9C6BE;
+    --vi-text-muted: #B7A096;
+
+    /* Brand accents */
+    --vi-accent: #E0B65A;
+    --vi-accent-highlight: #F7E2BA;
+    --vi-accent-soft: #AC843C;
+
+    /* Borders and separators */
+    --vi-border: rgb(224 182 90 / 25%);
+    --vi-border-strong: rgb(224 182 90 / 55%);
+
+    /* Interactive states */
+    --vi-hover: rgb(224 182 90 / 12%);
+    --vi-focus: #F7E2BA;
+    --vi-disabled: #75636A;
+
+    /* Typography */
+    --vi-font-heading: "Cormorant Garamond", Georgia, serif;
+    --vi-font-body: "Inter", system-ui, sans-serif;
+
+    /* Effects */
+    --vi-shadow: 0 12px 40px rgb(0 0 0 / 30%);
+    --vi-radius-card: 1.25rem;
+    --vi-transition: 250ms ease;
+}

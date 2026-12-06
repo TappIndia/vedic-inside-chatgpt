@@ -1,0 +1,47 @@
+
+/*
+|--------------------------------------------------------------------------
+| VedicInsight — Midnight & Gold Theme
+|--------------------------------------------------------------------------
+| Default global theme.
+| All theme-dependent components must use these semantic variables.
+*/
+
+:root,
+[data-theme="midnight-gold"] {
+    color-scheme: dark;
+
+    /* Backgrounds */
+    --vi-page: #0B1220;
+    --vi-section: #101B2D;
+    --vi-surface: #14233B;
+    --vi-surface-elevated: #1B2D49;
+
+    /* Text */
+    --vi-text-primary: #F7F3EA;
+    --vi-text-secondary: #B9B2A5;
+    --vi-text-muted: #928B80;
+
+    /* Brand accents */
+    --vi-accent: #C5A15B;
+    --vi-accent-highlight: #E5CC91;
+    --vi-accent-soft: #8F7442;
+
+    /* Borders and separators */
+    --vi-border: rgb(197 161 91 / 25%);
+    --vi-border-strong: rgb(197 161 91 / 55%);
+
+    /* Interactive states */
+    --vi-hover: rgb(197 161 91 / 12%);
+    --vi-focus: #E5CC91;
+    --vi-disabled: #625C51;
+
+    /* Typography */
+    --vi-font-heading: "Cormorant Garamond", Georgia, serif;
+    --vi-font-body: "Inter", system-ui, sans-serif;
+
+    /* Effects */
+    --vi-shadow: 0 12px 40px rgb(0 0 0 / 25%);
+    --vi-radius-card: 1.25rem;
+    --vi-transition: 250ms ease;
+}

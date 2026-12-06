@@ -1,0 +1,45 @@
+
+/*
+|--------------------------------------------------------------------------
+| VedicInsight — Royal Indigo & Saffron Theme
+|--------------------------------------------------------------------------
+| Alternative global theme preset.
+*/
+
+[data-theme="royal-indigo"] {
+    color-scheme: dark;
+
+    /* Backgrounds */
+    --vi-page: #140C33;
+    --vi-section: #1D1245;
+    --vi-surface: #2A1D62;
+    --vi-surface-elevated: #382875;
+
+    /* Text */
+    --vi-text-primary: #FAF6EC;
+    --vi-text-secondary: #D6CDE6;
+    --vi-text-muted: #AAA0C2;
+
+    /* Brand accents */
+    --vi-accent: #F5A63A;
+    --vi-accent-highlight: #FDE8C8;
+    --vi-accent-soft: #C77D24;
+
+    /* Borders and separators */
+    --vi-border: rgb(245 166 58 / 25%);
+    --vi-border-strong: rgb(245 166 58 / 55%);
+
+    /* Interactive states */
+    --vi-hover: rgb(245 166 58 / 12%);
+    --vi-focus: #FDE8C8;
+    --vi-disabled: #70658A;
+
+    /* Typography */
+    --vi-font-heading: "Cormorant Garamond", Georgia, serif;
+    --vi-font-body: "Inter", system-ui, sans-serif;
+
+    /* Effects */
+    --vi-shadow: 0 12px 40px rgb(0 0 0 / 30%);
+    --vi-radius-card: 1.25rem;
+    --vi-transition: 250ms ease;
+}

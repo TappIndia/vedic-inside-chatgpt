@@ -1,0 +1,45 @@
+
+/*
+|--------------------------------------------------------------------------
+| VedicInsight — Emerald & Gold Theme
+|--------------------------------------------------------------------------
+| Alternative global theme preset.
+*/
+
+[data-theme="emerald-gold"] {
+    color-scheme: dark;
+
+    /* Backgrounds */
+    --vi-page: #042A21;
+    --vi-section: #06382B;
+    --vi-surface: #0B5D46;
+    --vi-surface-elevated: #116B53;
+
+    /* Text */
+    --vi-text-primary: #FAF6EC;
+    --vi-text-secondary: #D0E6DA;
+    --vi-text-muted: #A7C2B5;
+
+    /* Brand accents */
+    --vi-accent: #ECC86E;
+    --vi-accent-highlight: #FAECC8;
+    --vi-accent-soft: #B79545;
+
+    /* Borders and separators */
+    --vi-border: rgb(236 200 110 / 25%);
+    --vi-border-strong: rgb(236 200 110 / 55%);
+
+    /* Interactive states */
+    --vi-hover: rgb(236 200 110 / 12%);
+    --vi-focus: #FAECC8;
+    --vi-disabled: #64796E;
+
+    /* Typography */
+    --vi-font-heading: "Cormorant Garamond", Georgia, serif;
+    --vi-font-body: "Inter", system-ui, sans-serif;
+
+    /* Effects */
+    --vi-shadow: 0 12px 40px rgb(0 0 0 / 25%);
+    --vi-radius-card: 1.25rem;
+    --vi-transition: 250ms ease;
+}

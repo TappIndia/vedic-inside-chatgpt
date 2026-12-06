@@ -1,0 +1,45 @@
+
+/*
+|--------------------------------------------------------------------------
+| VedicInsight — Ivory & Maroon Theme
+|--------------------------------------------------------------------------
+| Light alternative global theme preset.
+*/
+
+[data-theme="ivory-maroon"] {
+    color-scheme: light;
+
+    /* Backgrounds */
+    --vi-page: #F6EFE1;
+    --vi-section: #EFE4D1;
+    --vi-surface: #FFFFFF;
+    --vi-surface-elevated: #FBF7F0;
+
+    /* Text */
+    --vi-text-primary: #2A1F1F;
+    --vi-text-secondary: #4A4140;
+    --vi-text-muted: #746A66;
+
+    /* Brand accents */
+    --vi-accent: #9C2F3F;
+    --vi-accent-highlight: #5A1A26;
+    --vi-accent-soft: #C17A78;
+
+    /* Borders and separators */
+    --vi-border: rgb(156 47 63 / 20%);
+    --vi-border-strong: rgb(156 47 63 / 45%);
+
+    /* Interactive states */
+    --vi-hover: rgb(156 47 63 / 8%);
+    --vi-focus: #9C2F3F;
+    --vi-disabled: #B8AAA3;
+
+    /* Typography */
+    --vi-font-heading: "Cormorant Garamond", Georgia, serif;
+    --vi-font-body: "Inter", system-ui, sans-serif;
+
+    /* Effects */
+    --vi-shadow: 0 12px 40px rgb(42 31 31 / 10%);
+    --vi-radius-card: 1.25rem;
+    --vi-transition: 250ms ease;
+}

@@ -1,1 +1,81 @@
-﻿/* VedicInsight global design tokens will be configured in Prompt 01. */
+﻿
+/*
+|--------------------------------------------------------------------------
+| VedicInsight — Global Theme Foundation
+|--------------------------------------------------------------------------
+*/
+
+/* Load the default theme preset */
+@import "./themes/midnight-gold.css";
+@import "./themes/emerald-gold.css";
+@import "./themes/royal-indigo.css";
+@import "./themes/deep-maroon.css";
+@import "./themes/forest-gold.css";
+@import "./themes/ivory-maroon.css";
+
+/* Map theme variables to Tailwind CSS v4 utilities */
+@theme inline {
+    /* Background colors */
+    --color-page: var(--vi-page);
+    --color-section: var(--vi-section);
+    --color-surface: var(--vi-surface);
+    --color-surface-elevated: var(--vi-surface-elevated);
+
+    /* Text colors */
+    --color-text-primary: var(--vi-text-primary);
+    --color-text-secondary: var(--vi-text-secondary);
+    --color-text-muted: var(--vi-text-muted);
+
+    /* Brand colors */
+    --color-accent: var(--vi-accent);
+    --color-accent-highlight: var(--vi-accent-highlight);
+    --color-accent-soft: var(--vi-accent-soft);
+
+    /* Typography */
+    --font-heading: var(--vi-font-heading);
+    --font-body: var(--vi-font-body);
+}
+
+/* Global base styles */
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: var(--vi-page);
+        color: var(--vi-text-primary);
+        font-family: var(--vi-font-body);
+        transition: background-color var(--vi-transition),
+                    color var(--vi-transition);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--vi-font-heading);
+    }
+
+    * {
+        border-color: var(--vi-border);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--vi-focus);
+        outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            scroll-behavior: auto !important;
+            transition-duration: 0.01ms !important;
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+        }
+    }
+}

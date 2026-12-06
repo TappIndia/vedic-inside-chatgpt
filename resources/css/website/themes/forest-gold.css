@@ -1,0 +1,45 @@
+
+/*
+|--------------------------------------------------------------------------
+| VedicInsight — Forest & Gold Theme
+|--------------------------------------------------------------------------
+| Alternative global theme preset.
+*/
+
+[data-theme="forest-gold"] {
+    color-scheme: dark;
+
+    /* Backgrounds */
+    --vi-page: #08211B;
+    --vi-section: #0D3026;
+    --vi-surface: #134036;
+    --vi-surface-elevated: #1B5143;
+
+    /* Text */
+    --vi-text-primary: #FAF6EC;
+    --vi-text-secondary: #CBD8CE;
+    --vi-text-muted: #A5B8AA;
+
+    /* Brand accents */
+    --vi-accent: #D9B45B;
+    --vi-accent-highlight: #F3E4B8;
+    --vi-accent-soft: #A88A45;
+
+    /* Borders and separators */
+    --vi-border: rgb(217 180 91 / 25%);
+    --vi-border-strong: rgb(217 180 91 / 55%);
+
+    /* Interactive states */
+    --vi-hover: rgb(217 180 91 / 12%);
+    --vi-focus: #F3E4B8;
+    --vi-disabled: #687A6D;
+
+    /* Typography */
+    --vi-font-heading: "Cormorant Garamond", Georgia, serif;
+    --vi-font-body: "Inter", system-ui, sans-serif;
+
+    /* Effects */
+    --vi-shadow: 0 12px 40px rgb(0 0 0 / 30%);
+    --vi-radius-card: 1.25rem;
+    --vi-transition: 250ms ease;
+}
