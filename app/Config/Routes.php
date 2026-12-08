@@ -6,5 +6,18 @@ use CodeIgniter\Router\RouteCollection;
  * @var RouteCollection $routes
  */
 
-// Public Website Homepage
-$routes->get('/', 'Website\Home::index');
+// Restrict locale-prefixed routes to active locales.
+$routes->useSupportedLocalesOnly(true);
+
+// Root URL redirects to the default English homepage.
+$routes->get('/', static function () {
+    return redirect()->to(site_url('en/'));
+});
+
+// Language-prefixed public website routes.
+$routes->group('{locale}', static function ($routes) {
+
+    // Homepage
+    $routes->get('/', 'Website\Home::index');
+
+});

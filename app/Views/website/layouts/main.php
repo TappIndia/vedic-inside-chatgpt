@@ -17,8 +17,24 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
           rel="stylesheet">
+
+    <!-- Hindi Typography Support -->
+    <style>
+        html[lang="hi"] body {
+            font-family: "Noto Sans Devanagari", "Inter", sans-serif;
+        }
+
+        html[lang="hi"] h1,
+        html[lang="hi"] h2,
+        html[lang="hi"] h3,
+        html[lang="hi"] h4,
+        html[lang="hi"] h5,
+        html[lang="hi"] h6 {
+            font-family: "Cormorant Garamond", "Noto Sans Devanagari", serif;
+        }
+    </style>
 
     <!-- Compiled Tailwind CSS -->
     <link rel="stylesheet"

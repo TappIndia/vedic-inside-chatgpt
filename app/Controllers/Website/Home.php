@@ -11,9 +11,9 @@ class Home extends BaseController
         $themeConfig = config('WebsiteThemes');
 
         $data = [
-            'pageTitle' => 'VedicInsight | Vedic Astrology Guidance',
+            'pageTitle' => lang('Website.home_page_title'),
 
-            'metaDescription' => 'Explore Vedic astrology guidance and insights with VedicInsight.',
+            'metaDescription' => lang('Website.home_meta_description'),
 
             'activeTheme' => $themeConfig->defaultTheme,
         ];
