@@ -18,25 +18,19 @@
 
 $heroSlides = [
     [
-        'eyebrow' => 'VEDIC WISDOM · PERSONAL INSIGHT',
-        'title' => 'Discover Your Destiny',
-        'description' => 'Explore the timeless wisdom of Vedic astrology and gain a deeper understanding of your life, your strengths, and your path ahead.',
-        'primary' => 'Explore Your Reading',
-        'secondary' => 'Discover Our Services',
+        'eyebrow' => lang('Website.hero_slide1_eyebrow'),
+        'title' => lang('Website.hero_slide1_title'),
+        'description' => lang('Website.hero_slide1_description'),
     ],
     [
-        'eyebrow' => 'GUIDANCE FOR LIFE’S JOURNEY',
-        'title' => 'Clarity for Life’s Important Decisions',
-        'description' => 'Find a fresh perspective on relationships, career, finances, and personal direction through the insights of Vedic astrology.',
-        'primary' => 'Explore Your Reading',
-        'secondary' => 'Discover Our Services',
+        'eyebrow' => lang('Website.hero_slide2_eyebrow'),
+        'title' => lang('Website.hero_slide2_title'),
+        'description' => lang('Website.hero_slide2_description'),
     ],
     [
-        'eyebrow' => 'SELF-DISCOVERY · DEEPER UNDERSTANDING',
-        'title' => 'Understand the Deeper Patterns',
-        'description' => 'Discover meaningful perspectives on your nature, recurring patterns, and the deeper influences that shape your personal journey.',
-        'primary' => 'Explore Your Reading',
-        'secondary' => 'Discover Our Services',
+        'eyebrow' => lang('Website.hero_slide3_eyebrow'),
+        'title' => lang('Website.hero_slide3_title'),
+        'description' => lang('Website.hero_slide3_description'),
     ],
 ];
 
@@ -45,7 +39,7 @@ $heroSlides = [
 <section
     class="vi-hero"
     id="hero"
-    aria-label="VedicInsight introduction"
+    aria-label="<?= esc(lang('Website.hero_aria_label')) ?>"
     data-vi-hero
 >
     <div class="vi-hero__background" aria-hidden="true">
@@ -88,7 +82,7 @@ $heroSlides = [
                                 class="vi-hero__button vi-hero__button--primary"
                                 href="#"
                             >
-                                <?= esc($slide['primary']) ?>
+                                <?= esc(lang('Website.hero_cta_primary')) ?>
                                 <span aria-hidden="true">↗</span>
                             </a>
 
@@ -96,7 +90,7 @@ $heroSlides = [
                                 class="vi-hero__button vi-hero__button--secondary"
                                 href="#services"
                             >
-                                <?= esc($slide['secondary']) ?>
+                                <?= esc(lang('Website.hero_cta_secondary')) ?>
                                 <span aria-hidden="true">→</span>
                             </a>
                         </div>
@@ -105,13 +99,13 @@ $heroSlides = [
             </div>
 
             <!-- Slide Indicators -->
-            <div class="vi-hero__indicators" aria-label="Choose a slide">
+            <div class="vi-hero__indicators" aria-label="<?= esc(lang('Website.hero_choose_slide')) ?>">
                 <?php foreach ($heroSlides as $index => $slide): ?>
                     <button
                         class="vi-hero__indicator <?= $index === 0 ? 'is-active' : '' ?>"
                         type="button"
                         data-vi-indicator="<?= $index ?>"
-                        aria-label="Show slide <?= $index + 1 ?>"
+                        aria-label="<?= esc(lang('Website.hero_show_slide')) ?> <?= $index + 1 ?>"
                         aria-current="<?= $index === 0 ? 'true' : 'false' ?>"
                     ></button>
                 <?php endforeach; ?>
@@ -138,7 +132,7 @@ $heroSlides = [
 
                     <div class="vi-hero__mandala-core">
                         <span class="vi-hero__mandala-symbol">ॐ</span>
-                        <span class="vi-hero__mandala-label">VEDIC INSIGHT</span>
+                        <span class="vi-hero__mandala-label"><?= esc(lang('Website.hero_artwork_brand')) ?></span>
                     </div>
 
                 </div>
@@ -151,7 +145,7 @@ $heroSlides = [
             </div>
 
             <p class="vi-hero__visual-caption">
-                Ancient Wisdom. Personal Perspective.
+                <?= esc(lang('Website.hero_artwork_caption')) ?>
             </p>
 
         </div>
@@ -165,7 +159,7 @@ $heroSlides = [
             class="vi-hero__nav-button"
             type="button"
             data-vi-prev
-            aria-label="Previous slide"
+            aria-label="<?= esc(lang('Website.hero_previous_slide')) ?>"
         >
             <span aria-hidden="true">←</span>
         </button>
@@ -176,7 +170,7 @@ $heroSlides = [
             class="vi-hero__nav-button"
             type="button"
             data-vi-next
-            aria-label="Next slide"
+            aria-label="<?= esc(lang('Website.hero_next_slide')) ?>"
         >
             <span aria-hidden="true">→</span>
         </button>

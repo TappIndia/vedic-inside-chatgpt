@@ -114,4 +114,24 @@ return [
 
     'home_meta_description' => 'Explore Vedic astrology guidance and insights with VedicInsight.',
 
+
+    // Hero Slider translations
+    'hero_aria_label' => 'VedicInsight introduction',
+    'hero_slide1_eyebrow' => 'VEDIC WISDOM - PERSONAL INSIGHT',
+    'hero_slide1_title' => 'Discover Your Destiny',
+    'hero_slide1_description' => 'Explore the timeless wisdom of Vedic astrology and gain a deeper understanding of your life, your strengths, and your path ahead.',
+    'hero_slide2_eyebrow' => 'GUIDANCE FOR LIFE\'S JOURNEY',
+    'hero_slide2_title' => 'Clarity for Life\'s Important Decisions',
+    'hero_slide2_description' => 'Find a fresh perspective on relationships, career, finances, and personal direction through the insights of Vedic astrology.',
+    'hero_slide3_eyebrow' => 'SELF-DISCOVERY - DEEPER UNDERSTANDING',
+    'hero_slide3_title' => 'Understand the Deeper Patterns',
+    'hero_slide3_description' => 'Discover meaningful perspectives on your nature, recurring patterns, and the deeper influences that shape your personal journey.',
+    'hero_cta_primary' => 'Explore Your Reading',
+    'hero_cta_secondary' => 'Discover Our Services',
+    'hero_choose_slide' => 'Choose a slide',
+    'hero_show_slide' => 'Show slide',
+    'hero_artwork_brand' => 'VEDIC INSIGHT',
+    'hero_artwork_caption' => 'Ancient Wisdom. Personal Perspective.',
+    'hero_previous_slide' => 'Previous slide',
+    'hero_next_slide' => 'Next slide',
 ];

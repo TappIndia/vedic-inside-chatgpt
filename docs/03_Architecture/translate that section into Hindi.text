@@ -1,0 +1,34 @@
+I want to make this homepage section multilingual as part of the VedicInsight website's Hindi language implementation.
+
+**Current requirement:**
+- English (`en`) and Hindi (`hi`) are the active website languages.
+- The website uses language-prefixed URLs: `/en/` and `/hi/`.
+- The shared translation files already exist:
+  - `app/Language/en/Website.php`
+  - `app/Language/hi/Website.php`
+- The homepage controller already uses CI4's `lang()` function for page metadata.
+- Hindi validation translations are available in `app/Language/hi/Validation.php`.
+- The shared layout already supports Hindi typography using Noto Sans Devanagari.
+
+**Your task:**
+Make ONLY the section assigned to this conversation display correctly in both English and Hindi.
+
+Follow these rules strictly:
+
+1. Inspect the existing section view, CSS, JavaScript and relevant project documentation before making changes.
+2. Preserve the approved design, layout, responsiveness, animations, interactions and existing functionality.
+3. Replace hardcoded user-facing English text with CodeIgniter 4 language translation keys using `lang('Website.key_name')`.
+4. Add corresponding English and Hindi translations to the existing language files:
+   - `app/Language/en/Website.php`
+   - `app/Language/hi/Website.php`
+5. Do not overwrite existing translation keys or remove existing translations. Inspect the files and add only the required keys.
+6. Translate all user-facing text in this section, including headings, descriptions, buttons, labels, accessibility text, tooltips and dynamically generated text.
+7. Keep brand names, technical terms and other proper nouns unchanged where appropriate.
+8. Use natural, polished Hindi rather than literal machine-style translations.
+9. Do not modify any other homepage section.
+10. Do not modify global architecture, routes, controllers, database or administrator functionality.
+11. Follow the VedicInsight project documentation and Prompt 01 global frontend rules.
+12. Follow the one-file-at-a-time workflow: explain the purpose and exact path, provide the complete code and exact PowerShell command, then wait for my confirmation before proceeding to the next file.
+13. Test PHP syntax and verify that both English and Hindi text work.
+
+Start by inspecting the current section and identifying the first file that needs modification. Do not begin another section.
