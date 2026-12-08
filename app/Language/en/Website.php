@@ -24,6 +24,17 @@ return [
 
 
     // --------------------------------------------------
+    // Announcement Bar
+    // --------------------------------------------------
+
+    'announcement_message' => 'Discover the wisdom of Vedic Astrology',
+
+    'announcement_link_text' => 'Learn more',
+
+    'announcement_aria_label' => 'Website announcement',
+
+
+    // --------------------------------------------------
     // Main Navigation
     // --------------------------------------------------
 

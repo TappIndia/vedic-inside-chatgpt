@@ -15,12 +15,14 @@ $announcementActive = isset($announcementActive)
     ? (bool) $announcementActive
     : true;
 
-// Editable announcement message
+// Translated announcement message
+$defaultAnnouncementMessage = lang('Website.announcement_message');
+
 $announcementMessage = isset($announcementMessage)
     && is_string($announcementMessage)
     && trim($announcementMessage) !== ''
         ? trim($announcementMessage)
-        : 'Discover the wisdom of Vedic Astrology';
+        : $defaultAnnouncementMessage;
 
 // Optional announcement link
 $announcementUrl = isset($announcementUrl)
@@ -35,12 +37,17 @@ $announcementHasLink = $announcementUrl !== ''
         $announcementUrl
     ) === 1;
 
-// Optional link label
+// Translated optional link label
+$defaultAnnouncementLinkText = lang('Website.announcement_link_text');
+
 $announcementLinkText = isset($announcementLinkText)
     && is_string($announcementLinkText)
     && trim($announcementLinkText) !== ''
         ? trim($announcementLinkText)
-        : 'Learn more';
+        : $defaultAnnouncementLinkText;
+
+// Translated accessibility label
+$announcementAriaLabel = lang('Website.announcement_aria_label');
 
 ?>
 
@@ -49,7 +56,7 @@ $announcementLinkText = isset($announcementLinkText)
     <aside
         id="vi-announcement-bar"
         class="vi-announcement relative isolate flex w-full items-center justify-center overflow-hidden px-3 py-1.5 text-center"
-        aria-label="Website announcement"
+        aria-label="<?= esc($announcementAriaLabel, 'attr') ?>"
     >
 
         <div class="vi-announcement__content flex w-full items-center justify-center gap-2 sm:gap-3">
@@ -149,7 +156,6 @@ $announcementLinkText = isset($announcementLinkText)
     </aside>
 
 <?php endif; ?>
-
 
 
 <style>
@@ -256,4 +262,3 @@ $announcementLinkText = isset($announcementLinkText)
         }
     }
 </style>
-
