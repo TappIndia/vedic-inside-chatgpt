@@ -3,7 +3,7 @@
 /**
  * VedicInsight — Trust Indicators
  *
- * Homepage Section 04
+ * Homepage Trust Indicators section.
  *
  * Features:
  * - Four descriptive trust indicators.
@@ -18,7 +18,7 @@
 <section
     id="trust"
     class="vi-trust"
-    aria-label="VedicInsight trust indicators"
+    aria-label="<?= esc(lang('Website.trust_aria_label')) ?>"
 >
     <div class="vi-trust__container">
 
@@ -63,12 +63,11 @@
                     </div>
 
                     <h3 class="vi-trust__label">
-                        Vedic Astrology
-                        <span>Tradition</span>
+                        <?= esc(lang('Website.trust_vedic_astrology')) ?>
+                        <span><?= esc(lang('Website.trust_tradition')) ?></span>
                     </h3>
 
                 </div>
-
 
                 <!-- Indicator 02: Personalised Guidance -->
                 <div class="vi-trust__item">
@@ -111,12 +110,11 @@
                     </div>
 
                     <h3 class="vi-trust__label">
-                        Personalised
-                        <span>Guidance</span>
+                        <?= esc(lang('Website.trust_personalised')) ?>
+                        <span><?= esc(lang('Website.trust_guidance')) ?></span>
                     </h3>
 
                 </div>
-
 
                 <!-- Indicator 03: Confidential Consultations -->
                 <div class="vi-trust__item">
@@ -148,12 +146,11 @@
                     </div>
 
                     <h3 class="vi-trust__label">
-                        Confidential
-                        <span>Consultations</span>
+                        <?= esc(lang('Website.trust_confidential')) ?>
+                        <span><?= esc(lang('Website.trust_consultations')) ?></span>
                     </h3>
 
                 </div>
-
 
                 <!-- Indicator 04: Thoughtful Astrological Insights -->
                 <div class="vi-trust__item">
@@ -191,8 +188,8 @@
                     </div>
 
                     <h3 class="vi-trust__label">
-                        Thoughtful Astrological
-                        <span>Insights</span>
+                        <?= esc(lang('Website.trust_thoughtful_astrological')) ?>
+                        <span><?= esc(lang('Website.trust_insights')) ?></span>
                     </h3>
 
                 </div>
