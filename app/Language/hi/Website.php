@@ -199,4 +199,68 @@ return [
 
     'about_cta_aria_label' => 'VedicInsight के दृष्टिकोण के बारे में जानें',
 
+
+    // --------------------------------------------------
+    // Services Section
+    // --------------------------------------------------
+
+    'services_eyebrow' => 'हमारी ज्योतिषीय सेवाएँ',
+
+    'services_heading' => 'जीवन के हर पड़ाव के लिए',
+
+    'services_heading_highlight' => 'उचित मार्गदर्शन प्राप्त करें',
+
+    'services_intro' => 'VedicInsight की विभिन्न ज्योतिषीय सेवाओं के माध्यम से वैदिक ज्योतिष के दृष्टिकोण से जीवन के अलग-अलग पहलुओं को समझें।',
+
+    // Birth Chart Analysis
+    'services_birth_chart_title' => 'जन्म कुंडली विश्लेषण',
+
+    'services_birth_chart_description' => 'अपनी जन्म कुंडली का अध्ययन करें और जीवन के विभिन्न क्षेत्रों को प्रभावित करने वाले ग्रहों के महत्वपूर्ण प्रभावों को समझें।',
+
+    // Kundli Matching
+    'services_kundli_matching_title' => 'कुंडली मिलान',
+
+    'services_kundli_matching_description' => 'पारंपरिक कुंडली मिलान के माध्यम से ज्योतिषीय अनुकूलता और रिश्तों में सामंजस्य की संभावनाओं को समझें।',
+
+    // Career & Business Guidance
+    'services_career_business_title' => 'करियर और व्यवसाय मार्गदर्शन',
+
+    'services_career_business_description' => 'वैदिक ज्योतिष के दृष्टिकोण से करियर की दिशा, पेशेवर अवसरों और व्यवसाय से जुड़े पहलुओं को समझें।',
+
+    // Marriage & Relationship Guidance
+    'services_relationship_title' => 'विवाह और संबंध मार्गदर्शन',
+
+    'services_relationship_description' => 'रिश्तों के स्वभाव, आपसी अनुकूलता और भावनात्मक संबंधों से जुड़े महत्वपूर्ण पहलुओं को समझें।',
+
+    // Financial Astrology
+    'services_financial_title' => 'वित्तीय ज्योतिष',
+
+    'services_financial_description' => 'धन, समृद्धि और आर्थिक आकांक्षाओं से जुड़े विषयों को ज्योतिषीय दृष्टिकोण से समझें।',
+
+    // Horoscope & Predictions
+    'services_horoscope_title' => 'राशिफल और ज्योतिषीय पूर्वानुमान',
+
+    'services_horoscope_description' => 'व्यक्तिगत राशिफल और ग्रहों की चाल से जुड़ी ज्योतिषीय व्याख्याओं के माध्यम से उपयोगी दृष्टिकोण प्राप्त करें।',
+
+    // Partner Secret Insights
+    'services_partner_insights_title' => 'जीवनसाथी के विशेष पहलू',
+
+    'services_partner_insights_description' => 'ज्योतिषीय मार्गदर्शन के माध्यम से अपने जीवनसाथी के व्यक्तित्व, स्वभाव और संबंधों से जुड़ी प्रवृत्तियों को समझें।',
+
+    // Rival & Opposition Insights
+    'services_rival_insights_title' => 'प्रतिद्वंद्वी और विरोध संबंधी मार्गदर्शन',
+
+    'services_rival_insights_description' => 'प्रतिस्पर्धा, विरोध और चुनौतीपूर्ण पारस्परिक परिस्थितियों को ज्योतिषीय दृष्टिकोण से समझें।',
+
+    // Shatru Shanti & Raksha Guidance
+    'services_shatru_shanti_title' => 'शत्रु शांति और रक्षा मार्गदर्शन',
+
+    'services_shatru_shanti_description' => 'सुरक्षा, शांति और विरोधपूर्ण परिस्थितियों का सामना करने से जुड़े पारंपरिक वैदिक मार्गदर्शन को जानें।',
+
+    // Services CTA and Accessibility
+    'services_cta' => 'सेवा के बारे में जानें',
+
+    'services_cta_aria' => '{0} के बारे में जानें',
+
+
 ];

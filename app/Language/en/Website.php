@@ -24,17 +24,6 @@ return [
 
 
     // --------------------------------------------------
-    // Announcement Bar
-    // --------------------------------------------------
-
-    'announcement_message' => 'Discover the wisdom of Vedic Astrology',
-
-    'announcement_link_text' => 'Learn more',
-
-    'announcement_aria_label' => 'Website announcement',
-
-
-    // --------------------------------------------------
     // Main Navigation
     // --------------------------------------------------
 
@@ -68,8 +57,6 @@ return [
     'language_current' => 'Current language',
 
     'language_unavailable' => 'This language is not available yet.',
-
-    'language_switching_disabled' => 'Language switching is currently available only in English and Hindi.',
 
 
     // --------------------------------------------------
@@ -107,96 +94,74 @@ return [
 
 
     // --------------------------------------------------
+    // Services Section
+    // --------------------------------------------------
+
+    'services_eyebrow' => 'OUR ASTROLOGY SERVICES',
+
+    'services_heading' => 'Discover Guidance for',
+
+    'services_heading_highlight' => 'Every Chapter of Life',
+
+    'services_intro' => 'Explore the range of astrological services offered by VedicInsight, helping you discover different aspects of life through Vedic astrology.',
+
+    // Birth Chart Analysis
+    'services_birth_chart_title' => 'Birth Chart Analysis',
+
+    'services_birth_chart_description' => 'Explore your birth chart and understand important planetary influences shaping different areas of life.',
+
+    // Kundli Matching
+    'services_kundli_matching_title' => 'Kundli Matching',
+
+    'services_kundli_matching_description' => 'Discover astrological compatibility insights and explore relationship harmony through traditional Kundli matching.',
+
+    // Career & Business Guidance
+    'services_career_business_title' => 'Career & Business Guidance',
+
+    'services_career_business_description' => 'Explore career direction, professional opportunities and business-related perspectives through Vedic astrology.',
+
+    // Marriage & Relationship Guidance
+    'services_relationship_title' => 'Marriage & Relationship Guidance',
+
+    'services_relationship_description' => 'Understand relationship patterns, compatibility and important questions surrounding emotional connections.',
+
+    // Financial Astrology
+    'services_financial_title' => 'Financial Astrology',
+
+    'services_financial_description' => 'Explore astrological perspectives relating to financial matters, prosperity and material aspirations.',
+
+    // Horoscope & Predictions
+    'services_horoscope_title' => 'Horoscope & Predictions',
+
+    'services_horoscope_description' => 'Explore personalised horoscope insights and astrological interpretations of planetary movements.',
+
+    // Partner Secret Insights
+    'services_partner_insights_title' => 'Partner Secret Insights',
+
+    'services_partner_insights_description' => 'Explore your partner’s personality, nature and relationship tendencies through confidential astrological guidance.',
+
+    // Rival & Opposition Insights
+    'services_rival_insights_title' => 'Rival & Opposition Insights',
+
+    'services_rival_insights_description' => 'Explore astrological perspectives on rivalry, opposition and challenging interpersonal situations with clarity.',
+
+    // Shatru Shanti & Raksha Guidance
+    'services_shatru_shanti_title' => 'Shatru Shanti & Raksha Guidance',
+
+    'services_shatru_shanti_description' => 'Discover traditional Vedic guidance relating to protection, peace and navigating adversarial situations.',
+
+    // Services CTA and Accessibility
+    'services_cta' => 'Explore Service',
+
+    'services_cta_aria' => 'Explore {0}',
+
+
+    // --------------------------------------------------
     // Homepage SEO Metadata
     // --------------------------------------------------
 
     'home_page_title' => 'VedicInsight | Vedic Astrology Guidance',
 
     'home_meta_description' => 'Explore Vedic astrology guidance and insights with VedicInsight.',
-
-
-    // --------------------------------------------------
-    // Hero Slider
-    // --------------------------------------------------
-
-    'hero_aria_label' => 'VedicInsight introduction',
-
-    'hero_slide1_eyebrow' => 'VEDIC WISDOM - PERSONAL INSIGHT',
-
-    'hero_slide1_title' => 'Discover Your Destiny',
-
-    'hero_slide1_description' => 'Explore the timeless wisdom of Vedic astrology and gain a deeper understanding of your life, your strengths, and your path ahead.',
-
-    'hero_slide2_eyebrow' => 'GUIDANCE FOR LIFE\'S JOURNEY',
-
-    'hero_slide2_title' => 'Clarity for Life\'s Important Decisions',
-
-    'hero_slide2_description' => 'Find a fresh perspective on relationships, career, finances, and personal direction through the insights of Vedic astrology.',
-
-    'hero_slide3_eyebrow' => 'SELF-DISCOVERY - DEEPER UNDERSTANDING',
-
-    'hero_slide3_title' => 'Understand the Deeper Patterns',
-
-    'hero_slide3_description' => 'Discover meaningful perspectives on your nature, recurring patterns, and the deeper influences that shape your personal journey.',
-
-    'hero_cta_primary' => 'Explore Your Reading',
-
-    'hero_cta_secondary' => 'Discover Our Services',
-
-    'hero_choose_slide' => 'Choose a slide',
-
-    'hero_show_slide' => 'Show slide',
-
-    'hero_artwork_brand' => 'VEDIC INSIGHT',
-
-    'hero_artwork_caption' => 'Ancient Wisdom. Personal Perspective.',
-
-    'hero_previous_slide' => 'Previous slide',
-
-    'hero_next_slide' => 'Next slide',
-
-
-    // --------------------------------------------------
-    // Trust Indicators
-    // --------------------------------------------------
-
-    'trust_aria_label' => 'VedicInsight trust indicators',
-
-    'trust_vedic_astrology' => 'Vedic Astrology',
-
-    'trust_tradition' => 'Tradition',
-
-    'trust_personalised' => 'Personalised',
-
-    'trust_guidance' => 'Guidance',
-
-    'trust_confidential' => 'Confidential',
-
-    'trust_consultations' => 'Consultations',
-
-    'trust_thoughtful_astrological' => 'Thoughtful Astrological',
-
-    'trust_insights' => 'Insights',
-
-
-    // --------------------------------------------------
-    // About VedicInsight
-    // --------------------------------------------------
-
-    'about_eyebrow' => 'THE VEDICINSIGHT APPROACH',
-
-    'about_title_first' => 'Ancient Wisdom.',
-
-    'about_title_second' => 'Deeper Understanding.',
-
-    'about_description_1' => 'Vedic astrology offers an ancient framework for exploring life\'s patterns, understanding yourself, and reflecting on the influences that shape your journey.',
-
-    'about_description_2' => 'At VedicInsight, we approach this traditional knowledge through thoughtful interpretation and personalized guidance, making its concepts easier to understand and relate to your own experiences.',
-
-    'about_description_3' => 'Whether you are exploring important life questions or considering a personal decision, our approach encourages deeper reflection and a more meaningful understanding of your path.',
-
-    'about_cta' => 'Discover Our Approach',
-
-    'about_cta_aria_label' => 'Discover the VedicInsight approach',
 
 ];

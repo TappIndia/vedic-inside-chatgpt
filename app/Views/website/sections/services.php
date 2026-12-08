@@ -11,64 +11,64 @@
 $services = [
 
     [
-        'name' => 'Birth Chart Analysis',
-        'description' => 'Explore your birth chart and understand important planetary influences shaping different areas of life.',
+        'name' => lang('Website.services_birth_chart_title'),
+        'description' => lang('Website.services_birth_chart_description'),
         'style' => 'birth',
         'icon' => '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="9" y="9" width="46" height="46" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M9 9L55 55M55 9L9 55M32 9V55M9 32H55M20 20L44 44M44 20L20 44" stroke="currentColor" stroke-width="1.3"/><circle cx="32" cy="32" r="5" stroke="currentColor" stroke-width="1.6"/></svg>',
     ],
 
     [
-        'name' => 'Kundli Matching',
-        'description' => 'Discover astrological compatibility insights and explore relationship harmony through traditional Kundli matching.',
+        'name' => lang('Website.services_kundli_matching_title'),
+        'description' => lang('Website.services_kundli_matching_description'),
         'style' => 'matching',
         'icon' => '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="23" cy="34" r="14" stroke="currentColor" stroke-width="2.5"/><circle cx="41" cy="34" r="14" stroke="currentColor" stroke-width="2.5"/><path d="M32 15V9M28 12H36M32 48V55M28 52H36" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
     ],
 
     [
-        'name' => 'Career & Business Guidance',
-        'description' => 'Explore career direction, professional opportunities and business-related perspectives through Vedic astrology.',
+        'name' => lang('Website.services_career_business_title'),
+        'description' => lang('Website.services_career_business_description'),
         'style' => 'career',
         'icon' => '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="9" y="21" width="46" height="32" rx="4" stroke="currentColor" stroke-width="2"/><path d="M23 21V15C23 12.8 24.8 11 27 11H37C39.2 11 41 12.8 41 15V21M9 34H55M27 34V39H37V34" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19 47H45" stroke="currentColor" stroke-width="1.5"/></svg>',
     ],
 
     [
-        'name' => 'Marriage & Relationship Guidance',
-        'description' => 'Understand relationship patterns, compatibility and important questions surrounding emotional connections.',
+        'name' => lang('Website.services_relationship_title'),
+        'description' => lang('Website.services_relationship_description'),
         'style' => 'relationship',
         'icon' => '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 52S9 38 9 23C9 11 25 7 32 20C39 7 55 11 55 23C55 38 32 52 32 52Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M17 32H25L30 24L36 39L41 31H48" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     ],
 
     [
-        'name' => 'Financial Astrology',
-        'description' => 'Explore astrological perspectives relating to financial matters, prosperity and material aspirations.',
+        'name' => lang('Website.services_financial_title'),
+        'description' => lang('Website.services_financial_description'),
         'style' => 'finance',
         'icon' => '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><ellipse cx="32" cy="17" rx="18" ry="7" stroke="currentColor" stroke-width="2"/><path d="M14 17V26C14 30 22 33 32 33C42 33 50 30 50 26V17M14 26V36C14 40 22 43 32 43M50 26V32" stroke="currentColor" stroke-width="2"/><path d="M14 36V46C14 50 22 53 32 53M50 32V42C50 46 42 49 32 49" stroke="currentColor" stroke-width="2"/><path d="M32 25V43M27 29H36M27 39H36" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
     ],
 
     [
-        'name' => 'Horoscope & Predictions',
-        'description' => 'Explore personalised horoscope insights and astrological interpretations of planetary movements.',
+        'name' => lang('Website.services_horoscope_title'),
+        'description' => lang('Website.services_horoscope_description'),
         'style' => 'horoscope',
         'icon' => '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="23" stroke="currentColor" stroke-width="1.8"/><circle cx="32" cy="32" r="15" stroke="currentColor" stroke-width="1.5"/><path d="M32 9V55M9 32H55M16 16L48 48M48 16L16 48" stroke="currentColor" stroke-width="1.3"/><circle cx="32" cy="32" r="4" fill="currentColor"/><path d="M32 3V7M32 57V61M3 32H7M57 32H61" stroke="currentColor" stroke-width="2"/></svg>',
     ],
 
     [
-        'name' => 'Partner Secret Insights',
-        'description' => 'Explore your partner’s personality, nature and relationship tendencies through confidential astrological guidance.',
+        'name' => lang('Website.services_partner_insights_title'),
+        'description' => lang('Website.services_partner_insights_description'),
         'style' => 'partner',
         'icon' => '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="22" r="10" stroke="currentColor" stroke-width="2"/><path d="M13 52C14 41 21 35 32 35C43 35 50 41 51 52" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M47 9L49 14L54 16L49 18L47 23L45 18L40 16L45 14L47 9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
     ],
 
     [
-        'name' => 'Rival & Opposition Insights',
-        'description' => 'Explore astrological perspectives on rivalry, opposition and challenging interpersonal situations with clarity.',
+        'name' => lang('Website.services_rival_insights_title'),
+        'description' => lang('Website.services_rival_insights_description'),
         'style' => 'rival',
         'icon' => '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 7L52 15V29C52 42 44 51 32 57C20 51 12 42 12 29V15L32 7Z" stroke="currentColor" stroke-width="2"/><path d="M32 19V43M20 31H44" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="31" r="7" stroke="currentColor" stroke-width="1.5"/></svg>',
     ],
 
     [
-        'name' => 'Shatru Shanti & Raksha Guidance',
-        'description' => 'Discover traditional Vedic guidance relating to protection, peace and navigating adversarial situations.',
+        'name' => lang('Website.services_shatru_shanti_title'),
+        'description' => lang('Website.services_shatru_shanti_description'),
         'style' => 'raksha',
         'icon' => '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 7L51 15V30C51 42 43 51 32 57C21 51 13 42 13 30V15L32 7Z" stroke="currentColor" stroke-width="2"/><path d="M32 18L35 27L44 30L35 33L32 42L29 33L20 30L29 27L32 18Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="32" cy="30" r="3" fill="currentColor"/></svg>',
     ],
@@ -93,19 +93,17 @@ $services = [
 
             <span class="vi-services__eyebrow">
                 <span></span>
-                OUR ASTROLOGY SERVICES
+                <?= esc(lang('Website.services_eyebrow')) ?>
                 <span></span>
             </span>
 
             <h2 id="vi-services-title" class="vi-services__title">
-                Discover Guidance for
-                <span>Every Chapter of Life</span>
+                <?= esc(lang('Website.services_heading')) ?>
+                <span><?= esc(lang('Website.services_heading_highlight')) ?></span>
             </h2>
 
             <p class="vi-services__intro">
-                Explore the range of astrological services offered by
-                VedicInsight, helping you discover different aspects of life
-                through Vedic astrology.
+                <?= esc(lang('Website.services_intro')) ?>
             </p>
 
             <div class="vi-services__separator" aria-hidden="true">
@@ -162,9 +160,9 @@ $services = [
                         <a
                             href="#"
                             class="vi-services__cta"
-                            aria-label="<?= esc('Explore ' . $service['name']) ?>"
+                            aria-label="<?= esc(lang('Website.services_cta_aria', [$service['name']])) ?>"
                         >
-                            <span>Explore Service</span>
+                            <span><?= esc(lang('Website.services_cta')) ?></span>
 
                             <svg viewBox="0 0 24 24" fill="none"
                                  aria-hidden="true">
