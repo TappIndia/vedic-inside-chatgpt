@@ -242,6 +242,40 @@ return [
 
 
     // --------------------------------------------------
+    // How It Works Section
+    // --------------------------------------------------
+
+    'how_eyebrow' => 'YOUR JOURNEY WITH US',
+
+    'how_title_first' => 'How It',
+
+    'how_title_highlight' => 'Works',
+
+    'how_description' => 'A simple journey towards gaining deeper astrological insights and personalised guidance.',
+
+    // Step 1
+    'how_step_1_title' => 'Explore Our Services',
+
+    'how_step_1_description' => 'Discover the available Vedic astrology services and identify the area you would like guidance on.',
+
+    // Step 2
+    'how_step_2_title' => 'Choose Your Consultation',
+
+    'how_step_2_description' => 'Select an appropriate consultation or pricing option.',
+
+    // Step 3
+    'how_step_3_title' => 'Share Your Details',
+
+    'how_step_3_description' => 'Provide the birth information and relevant questions needed for the consultation.',
+
+    // Step 4
+    'how_step_4_title' => 'Receive Your Guidance',
+
+    'how_step_4_description' => 'Receive your astrological insights and interpretation through the consultation process.',
+
+
+
+    // --------------------------------------------------
     // Homepage SEO Metadata
     // --------------------------------------------------
 

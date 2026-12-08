@@ -1,10 +1,10 @@
-
 <?php
 /**
  * VedicInsight — How It Works
  *
- * Independent homepage section.
- * All section-specific CSS is maintained locally.
+ * Multilingual homepage section.
+ * English and Hindi translations are maintained in Website.php.
+ * Section-specific CSS remains local to this file.
  */
 ?>
 
@@ -20,17 +20,17 @@
 
             <div class="vi-how__eyebrow">
                 <span class="vi-how__eyebrow-line"></span>
-                <span>YOUR JOURNEY WITH US</span>
+                <span><?= esc(lang('Website.how_eyebrow')) ?></span>
                 <span class="vi-how__eyebrow-line"></span>
             </div>
 
             <h2 id="vi-how-title" class="vi-how__title">
-                How It <span>Works</span>
+                <?= esc(lang('Website.how_title_first')) ?>
+                <span><?= esc(lang('Website.how_title_highlight')) ?></span>
             </h2>
 
             <p class="vi-how__description">
-                A simple journey towards gaining deeper astrological
-                insights and personalised guidance.
+                <?= esc(lang('Website.how_description')) ?>
             </p>
 
             <div class="vi-how__divider" aria-hidden="true">
@@ -49,11 +49,8 @@
             <article class="vi-how__step">
 
                 <div class="vi-how__step-top">
-
                     <span class="vi-how__number">01</span>
-
                     <div class="vi-how__connector" aria-hidden="true"></div>
-
                 </div>
 
                 <div class="vi-how__icon-wrap">
@@ -93,12 +90,11 @@
                 </div>
 
                 <h3 class="vi-how__step-title">
-                    Explore Our Services
+                    <?= esc(lang('Website.how_step_1_title')) ?>
                 </h3>
 
                 <p class="vi-how__step-description">
-                    Discover the available Vedic astrology services
-                    and identify the area you would like guidance on.
+                    <?= esc(lang('Website.how_step_1_description')) ?>
                 </p>
 
             </article>
@@ -108,11 +104,8 @@
             <article class="vi-how__step">
 
                 <div class="vi-how__step-top">
-
                     <span class="vi-how__number">02</span>
-
                     <div class="vi-how__connector" aria-hidden="true"></div>
-
                 </div>
 
                 <div class="vi-how__icon-wrap">
@@ -152,12 +145,11 @@
                 </div>
 
                 <h3 class="vi-how__step-title">
-                    Choose Your Consultation
+                    <?= esc(lang('Website.how_step_2_title')) ?>
                 </h3>
 
                 <p class="vi-how__step-description">
-                    Select an appropriate consultation or
-                    pricing option.
+                    <?= esc(lang('Website.how_step_2_description')) ?>
                 </p>
 
             </article>
@@ -167,11 +159,8 @@
             <article class="vi-how__step">
 
                 <div class="vi-how__step-top">
-
                     <span class="vi-how__number">03</span>
-
                     <div class="vi-how__connector" aria-hidden="true"></div>
-
                 </div>
 
                 <div class="vi-how__icon-wrap">
@@ -207,12 +196,11 @@
                 </div>
 
                 <h3 class="vi-how__step-title">
-                    Share Your Details
+                    <?= esc(lang('Website.how_step_3_title')) ?>
                 </h3>
 
                 <p class="vi-how__step-description">
-                    Provide the birth information and relevant
-                    questions needed for the consultation.
+                    <?= esc(lang('Website.how_step_3_description')) ?>
                 </p>
 
             </article>
@@ -222,12 +210,10 @@
             <article class="vi-how__step">
 
                 <div class="vi-how__step-top">
-
                     <span class="vi-how__number">04</span>
 
                     <div class="vi-how__connector vi-how__connector--last"
                          aria-hidden="true"></div>
-
                 </div>
 
                 <div class="vi-how__icon-wrap">
@@ -258,12 +244,11 @@
                 </div>
 
                 <h3 class="vi-how__step-title">
-                    Receive Your Guidance
+                    <?= esc(lang('Website.how_step_4_title')) ?>
                 </h3>
 
                 <p class="vi-how__step-description">
-                    Receive your astrological insights and
-                    interpretation through the consultation process.
+                    <?= esc(lang('Website.how_step_4_description')) ?>
                 </p>
 
             </article>
@@ -324,7 +309,6 @@
     border-radius: 50%;
 
     transform: translateY(-50%);
-
     pointer-events: none;
 }
 
@@ -465,7 +449,6 @@
 .vi-how__steps {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-
     position: relative;
 }
 
@@ -475,9 +458,7 @@
 .vi-how__step {
     position: relative;
     min-width: 0;
-
     padding: 0 22px;
-
     text-align: center;
 }
 
@@ -630,7 +611,6 @@
 
 .vi-how__step-description {
     max-width: 245px;
-
     margin: 0 auto;
 
     color: var(--vi-how-muted);
@@ -655,7 +635,6 @@
 
     .vi-how__steps {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-
         row-gap: 55px;
 
         max-width: 700px;
@@ -712,9 +691,7 @@
     .vi-how__steps {
         display: flex;
         flex-direction: column;
-
         gap: 0;
-
         max-width: 430px;
     }
 
@@ -722,11 +699,9 @@
         display: grid;
 
         grid-template-columns: 54px 76px minmax(0, 1fr);
-
         grid-template-rows: auto;
 
         column-gap: 14px;
-
         padding: 0 0 38px;
 
         text-align: left;
@@ -754,7 +729,6 @@
     .vi-how__number {
         width: 39px;
         height: 39px;
-
         font-size: 19px;
     }
 
@@ -807,7 +781,6 @@
         min-height: auto;
 
         margin: 0;
-
         font-size: 21px;
     }
 
@@ -859,6 +832,22 @@
         font-size: 19px;
     }
 
+}
+
+
+/* Hindi typography */
+
+html[lang="hi"] .vi-how__eyebrow,
+html[lang="hi"] .vi-how__description,
+html[lang="hi"] .vi-how__step-description {
+    font-family: "Noto Sans Devanagari", sans-serif;
+    letter-spacing: normal;
+}
+
+html[lang="hi"] .vi-how__title,
+html[lang="hi"] .vi-how__step-title,
+html[lang="hi"] .vi-how__number {
+    font-family: "Noto Sans Devanagari", sans-serif;
 }
 
 
