@@ -1,4 +1,3 @@
-
 <?php
 /**
  * VedicInsight — Final Call To Action
@@ -13,6 +12,7 @@
     <!-- Decorative background -->
     <div class="vi-final-cta__background" aria-hidden="true">
         <div class="vi-final-cta__glow"></div>
+
         <div class="vi-final-cta__mandala">
             <svg viewBox="0 0 400 400" fill="none"
                  xmlns="http://www.w3.org/2000/svg">
@@ -37,6 +37,7 @@
                 <circle cx="200" cy="200" r="12"/>
             </svg>
         </div>
+
         <div class="vi-final-cta__orb vi-final-cta__orb--one"></div>
         <div class="vi-final-cta__orb vi-final-cta__orb--two"></div>
     </div>
@@ -58,19 +59,22 @@
 
             <div class="vi-final-cta__eyebrow">
                 <span class="vi-final-cta__eyebrow-line"></span>
-                <span>YOUR JOURNEY TOWARDS CLARITY</span>
+
+                <span><?= esc(lang('Website.final_cta_eyebrow')) ?></span>
+
                 <span class="vi-final-cta__eyebrow-line"></span>
             </div>
 
             <h2 class="vi-final-cta__heading">
-                Take the First Step Towards
-                <span>Deeper Understanding</span>
+                <?= esc(lang('Website.final_cta_heading_first')) ?>
+
+                <span>
+                    <?= esc(lang('Website.final_cta_heading_second')) ?>
+                </span>
             </h2>
 
             <p class="vi-final-cta__description">
-                Explore how Vedic astrology can offer thoughtful
-                perspectives on life's important questions and help
-                you understand your path with greater clarity.
+                <?= esc(lang('Website.final_cta_description')) ?>
             </p>
 
             <!-- CTA buttons -->
@@ -79,7 +83,9 @@
                 <a href="#services"
                    class="vi-final-cta__button vi-final-cta__button--primary">
 
-                    <span>Explore Our Services</span>
+                    <span>
+                        <?= esc(lang('Website.final_cta_explore_services')) ?>
+                    </span>
 
                     <svg viewBox="0 0 24 24" fill="none"
                          aria-hidden="true">
@@ -95,7 +101,9 @@
                 <a href="#contact"
                    class="vi-final-cta__button vi-final-cta__button--secondary">
 
-                    <span>Book a Consultation</span>
+                    <span>
+                        <?= esc(lang('Website.cta_book_consultation')) ?>
+                    </span>
 
                     <svg viewBox="0 0 24 24" fill="none"
                          aria-hidden="true">
@@ -113,11 +121,7 @@
             </div>
 
             <div class="vi-final-cta__brand">
-                <span>DISCOVER</span>
-                <i></i>
-                <span>UNDERSTAND</span>
-                <i></i>
-                <span>TRANSFORM</span>
+                <?= esc(lang('Website.site_tagline')) ?>
             </div>
 
         </div>
@@ -429,13 +433,6 @@
     font-size: 9px;
     font-weight: 600;
     letter-spacing: 2.5px;
-}
-
-#vi-final-cta .vi-final-cta__brand i {
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: var(--vi-cta-gold);
 }
 
 /* Keyboard focus */

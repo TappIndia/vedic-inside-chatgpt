@@ -363,6 +363,19 @@ return [
     'faq_question_8' => 'Can Vedic astrology predict my future?',
     'faq_answer_8' => 'Vedic astrology offers traditional interpretations of planetary periods and possible life themes. It should not be treated as a guarantee of future events. Personal choices and circumstances remain important.',
 
+    // --------------------------------------------------
+    // Final CTA Section
+    // --------------------------------------------------
+
+    'final_cta_eyebrow' => 'YOUR JOURNEY TOWARDS CLARITY',
+
+    'final_cta_heading_first' => 'Take the First Step Towards',
+
+    'final_cta_heading_second' => 'Deeper Understanding',
+
+    'final_cta_description' => 'Explore how Vedic astrology can offer thoughtful perspectives on life\'s important questions and help you understand your path with greater clarity.',
+
+    'final_cta_explore_services' => 'Explore Our Services',
 
     // --------------------------------------------------
     // Homepage SEO Metadata
