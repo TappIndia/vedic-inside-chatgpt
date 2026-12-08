@@ -273,6 +273,61 @@ return [
 
     'how_step_4_description' => 'Receive your astrological insights and interpretation through the consultation process.',
 
+    // --------------------------------------------------
+    // Testimonials Section
+    // --------------------------------------------------
+
+    'testimonials_eyebrow' => 'Client Experiences',
+
+    'testimonials_heading' => 'Words That Inspire Trust',
+
+    'testimonials_description' => 'Every journey is unique. Discover the space where personal experiences and thoughtful Vedic guidance meet.',
+
+    'testimonials_carousel_label' => 'Testimonials by zodiac sign',
+
+    'testimonials_slide_label' => 'Slide',
+
+    'testimonials_slide_of' => 'of 12',
+
+    'testimonials_zodiac_label' => 'Zodiac Sign',
+
+    'testimonials_experience_heading' => 'Your Experience Matters',
+
+    'testimonials_pending_message' => 'A genuine customer experience will be featured here once the review has been received and approved.',
+
+    'testimonials_rating_unavailable' => 'Rating not yet available',
+
+    'testimonials_rating_pending' => 'Customer rating pending',
+
+    'testimonials_customer_feedback' => 'Customer feedback',
+
+    'testimonials_attribution_pending' => 'Attribution pending approval',
+
+    'testimonials_awaiting_review' => 'Awaiting review',
+
+    'testimonials_previous' => 'Previous testimonial',
+
+    'testimonials_next' => 'Next testimonial',
+
+    'testimonials_choose_slide' => 'Choose testimonial slide',
+
+    'testimonials_go_to' => 'Go to',
+
+    'testimonials_slide_description' => 'testimonial',
+
+    'testimonials_rashi_count' => '12 Rashis',
+
+    'testimonials_closing_message' => 'Authentic voices. Meaningful journeys. Timeless wisdom.',
+
+    // Autoplay controls
+
+    'testimonials_play' => 'Play',
+
+    'testimonials_pause' => 'Pause',
+
+    'testimonials_play_aria' => 'Start automatic carousel scrolling',
+
+    'testimonials_pause_aria' => 'Pause automatic carousel scrolling',
 
 
     // --------------------------------------------------

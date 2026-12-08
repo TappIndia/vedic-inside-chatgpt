@@ -380,4 +380,60 @@ return [
 
     'how_step_4_description' => 'परामर्श के माध्यम से ज्योतिषीय अंतर्दृष्टि और उनकी व्याख्या प्राप्त करें।',
 
+
+    // --------------------------------------------------
+    // Testimonials Section
+    // --------------------------------------------------
+
+    'testimonials_eyebrow' => 'ग्राहकों के अनुभव',
+
+    'testimonials_heading' => 'विश्वास जगाने वाले अनुभव',
+
+    'testimonials_description' => 'हर जीवन यात्रा अनूठी होती है। व्यक्तिगत अनुभवों और सार्थक वैदिक मार्गदर्शन के इस संगम को जानें।',
+
+    'testimonials_carousel_label' => 'राशि के अनुसार अनुभव',
+
+    'testimonials_slide_label' => 'स्लाइड',
+
+    'testimonials_slide_of' => '12 में से',
+
+    'testimonials_zodiac_label' => 'राशि',
+
+    'testimonials_experience_heading' => 'आपका अनुभव हमारे लिए महत्वपूर्ण है',
+
+    'testimonials_pending_message' => 'समीक्षा प्राप्त होने और स्वीकृत होने के बाद यहाँ ग्राहक का वास्तविक अनुभव साझा किया जाएगा।',
+
+    'testimonials_rating_unavailable' => 'रेटिंग अभी उपलब्ध नहीं है',
+
+    'testimonials_rating_pending' => 'ग्राहक की रेटिंग प्रतीक्षित है',
+
+    'testimonials_customer_feedback' => 'ग्राहक की प्रतिक्रिया',
+
+    'testimonials_attribution_pending' => 'नाम और विवरण की स्वीकृति प्रतीक्षित है',
+
+    'testimonials_awaiting_review' => 'समीक्षा की प्रतीक्षा है',
+
+    'testimonials_previous' => 'पिछला अनुभव',
+
+    'testimonials_next' => 'अगला अनुभव',
+
+    'testimonials_choose_slide' => 'अनुभव चुनें',
+
+    'testimonials_go_to' => 'पर जाएँ',
+
+    'testimonials_slide_description' => 'अनुभव',
+
+    'testimonials_rashi_count' => '12 राशियाँ',
+
+    'testimonials_closing_message' => 'प्रामाणिक अनुभव। सार्थक जीवन यात्राएँ। शाश्वत ज्ञान।',
+
+    'testimonials_play' => 'चलाएँ',
+
+    'testimonials_pause' => 'रोकें',
+
+    'testimonials_play_aria' => 'कैरोसेल का स्वचालित संचालन शुरू करें',
+
+    'testimonials_pause_aria' => 'कैरोसेल का स्वचालित संचालन रोकें',
+
+
 ];

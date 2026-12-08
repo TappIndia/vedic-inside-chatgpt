@@ -6,23 +6,29 @@
  */
 
 $rashiTestimonials = [
-    ['name' => 'Mesha',     'english' => 'Aries',       'symbol' => '♈', 'number' => '01'],
-    ['name' => 'Vrishabha', 'english' => 'Taurus',      'symbol' => '♉', 'number' => '02'],
-    ['name' => 'Mithuna',   'english' => 'Gemini',      'symbol' => '♊', 'number' => '03'],
-    ['name' => 'Karka',     'english' => 'Cancer',      'symbol' => '♋', 'number' => '04'],
-    ['name' => 'Simha',     'english' => 'Leo',         'symbol' => '♌', 'number' => '05'],
-    ['name' => 'Kanya',     'english' => 'Virgo',       'symbol' => '♍', 'number' => '06'],
-    ['name' => 'Tula',      'english' => 'Libra',       'symbol' => '♎', 'number' => '07'],
-    ['name' => 'Vrishchika','english' => 'Scorpio',     'symbol' => '♏', 'number' => '08'],
-    ['name' => 'Dhanu',     'english' => 'Sagittarius', 'symbol' => '♐', 'number' => '09'],
-    ['name' => 'Makara',    'english' => 'Capricorn',   'symbol' => '♑', 'number' => '10'],
-    ['name' => 'Kumbha',    'english' => 'Aquarius',    'symbol' => '♒', 'number' => '11'],
-    ['name' => 'Meena',     'english' => 'Pisces',      'symbol' => '♓', 'number' => '12'],
+    ['name' => 'Mesha',      'english' => 'Aries',       'symbol' => '♈', 'number' => '01'],
+    ['name' => 'Vrishabha',  'english' => 'Taurus',      'symbol' => '♉', 'number' => '02'],
+    ['name' => 'Mithuna',    'english' => 'Gemini',      'symbol' => '♊', 'number' => '03'],
+    ['name' => 'Karka',      'english' => 'Cancer',      'symbol' => '♋', 'number' => '04'],
+    ['name' => 'Simha',      'english' => 'Leo',         'symbol' => '♌', 'number' => '05'],
+    ['name' => 'Kanya',      'english' => 'Virgo',       'symbol' => '♍', 'number' => '06'],
+    ['name' => 'Tula',       'english' => 'Libra',       'symbol' => '♎', 'number' => '07'],
+    ['name' => 'Vrishchika', 'english' => 'Scorpio',     'symbol' => '♏', 'number' => '08'],
+    ['name' => 'Dhanu',      'english' => 'Sagittarius', 'symbol' => '♐', 'number' => '09'],
+    ['name' => 'Makara',     'english' => 'Capricorn',   'symbol' => '♑', 'number' => '10'],
+    ['name' => 'Kumbha',     'english' => 'Aquarius',    'symbol' => '♒', 'number' => '11'],
+    ['name' => 'Meena',      'english' => 'Pisces',      'symbol' => '♓', 'number' => '12'],
 ];
 ?>
 
-<section id="vi-testimonials" class="vi-testimonials">
-
+<section
+    id="vi-testimonials"
+    class="vi-testimonials"
+    data-play-text="<?= esc(lang('Website.testimonials_play')) ?>"
+    data-pause-text="<?= esc(lang('Website.testimonials_pause')) ?>"
+    data-play-aria="<?= esc(lang('Website.testimonials_play_aria')) ?>"
+    data-pause-aria="<?= esc(lang('Website.testimonials_pause_aria')) ?>"
+>
     <div class="vi-testimonials__container">
 
         <!-- Section Heading -->
@@ -30,16 +36,13 @@ $rashiTestimonials = [
 
             <span class="vi-testimonials__eyebrow">
                 <span></span>
-                CLIENT EXPERIENCES
+                <?= esc(lang('Website.testimonials_eyebrow')) ?>
                 <span></span>
             </span>
 
-            <h2>Words That Inspire Trust</h2>
+            <h2><?= esc(lang('Website.testimonials_heading')) ?></h2>
 
-            <p>
-                Every journey is unique. Discover the space where
-                personal experiences and thoughtful Vedic guidance meet.
-            </p>
+            <p><?= esc(lang('Website.testimonials_description')) ?></p>
 
             <div class="vi-testimonials__ornament" aria-hidden="true">
                 <span></span>
@@ -50,11 +53,12 @@ $rashiTestimonials = [
         </header>
 
         <!-- Carousel -->
-        <div class="vi-testimonials__carousel"
-             role="region"
-             aria-roledescription="carousel"
-             aria-label="Testimonials by zodiac sign">
-
+        <div
+            class="vi-testimonials__carousel"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="<?= esc(lang('Website.testimonials_carousel_label')) ?>"
+        >
             <div class="vi-testimonials__viewport" tabindex="0">
 
                 <div class="vi-testimonials__track">
@@ -65,16 +69,17 @@ $rashiTestimonials = [
                             class="vi-testimonial-card"
                             role="group"
                             aria-roledescription="slide"
-                            aria-label="<?= esc($rashi['number']) ?> of 12"
+                            aria-label="<?= esc(lang('Website.testimonials_slide_label') . ' ' . $rashi['number'] . ' ' . lang('Website.testimonials_slide_of')) ?>"
                         >
-
                             <div class="vi-testimonial-card__top">
                                 <span class="vi-testimonial-card__number">
                                     <?= esc($rashi['number']) ?> / 12
                                 </span>
 
-                                <span class="vi-testimonial-card__quote"
-                                      aria-hidden="true">“</span>
+                                <span
+                                    class="vi-testimonial-card__quote"
+                                    aria-hidden="true"
+                                >“</span>
                             </div>
 
                             <!-- Zodiac Artwork -->
@@ -87,8 +92,9 @@ $rashiTestimonials = [
                                 </div>
 
                                 <div class="vi-testimonial-card__zodiac-info">
+
                                     <span class="vi-testimonial-card__rashi-label">
-                                        ZODIAC SIGN
+                                        <?= esc(lang('Website.testimonials_zodiac_label')) ?>
                                     </span>
 
                                     <h3><?= esc($rashi['name']) ?></h3>
@@ -96,8 +102,8 @@ $rashiTestimonials = [
                                     <span class="vi-testimonial-card__english">
                                         <?= esc($rashi['english']) ?>
                                     </span>
-                                </div>
 
+                                </div>
                             </div>
 
                             <div class="vi-testimonial-card__divider">
@@ -107,13 +113,12 @@ $rashiTestimonials = [
                             <!-- Review Content -->
                             <div class="vi-testimonial-card__content">
 
-                                <h4>Your Experience Matters</h4>
+                                <h4>
+                                    <?= esc(lang('Website.testimonials_experience_heading')) ?>
+                                </h4>
 
                                 <p>
-                                    A genuine customer experience for
-                                    <?= esc($rashi['name']) ?> will be
-                                    featured here once the review has
-                                    been received and approved.
+                                    <?= esc(lang('Website.testimonials_pending_message')) ?>
                                 </p>
 
                             </div>
@@ -121,36 +126,44 @@ $rashiTestimonials = [
                             <!-- Rating Placeholder -->
                             <div class="vi-testimonial-card__rating">
 
-                                <div class="vi-testimonial-card__stars"
-                                     aria-label="Rating not yet available">
+                                <div
+                                    class="vi-testimonial-card__stars"
+                                    aria-label="<?= esc(lang('Website.testimonials_rating_unavailable')) ?>"
+                                >
                                     ☆ ☆ ☆ ☆ ☆
                                 </div>
 
-                                <span>Customer rating pending</span>
+                                <span>
+                                    <?= esc(lang('Website.testimonials_rating_pending')) ?>
+                                </span>
 
                             </div>
 
                             <!-- Customer Attribution -->
                             <div class="vi-testimonial-card__footer">
 
-                                <div class="vi-testimonial-card__avatar"
-                                     aria-hidden="true">
+                                <div
+                                    class="vi-testimonial-card__avatar"
+                                    aria-hidden="true"
+                                >
                                     ✦
                                 </div>
 
                                 <div class="vi-testimonial-card__author">
 
-                                    <strong>Customer feedback</strong>
+                                    <strong>
+                                        <?= esc(lang('Website.testimonials_customer_feedback')) ?>
+                                    </strong>
 
                                     <span>
-                                        Attribution pending approval
+                                        <?= esc(lang('Website.testimonials_attribution_pending')) ?>
                                     </span>
 
                                 </div>
 
                                 <span class="vi-testimonial-card__verified">
                                     <span>✧</span>
-                                    Awaiting review
+                                    <?= esc(lang('Website.testimonials_awaiting_review')) ?>
                                 </span>
 
                             </div>
@@ -160,7 +173,6 @@ $rashiTestimonials = [
                     <?php endforeach; ?>
 
                 </div>
-
             </div>
 
             <!-- Carousel Controls -->
@@ -169,35 +181,35 @@ $rashiTestimonials = [
                 <button
                     type="button"
                     class="vi-testimonials__arrow vi-testimonials__prev"
-                    aria-label="Previous testimonial"
+                    aria-label="<?= esc(lang('Website.testimonials_previous')) ?>"
                 >
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M15 18l-6-6 6-6"/>
                     </svg>
                 </button>
 
-                <div class="vi-testimonials__dots"
-                     role="group"
-                     aria-label="Choose testimonial slide">
-
+                <div
+                    class="vi-testimonials__dots"
+                    role="group"
+                    aria-label="<?= esc(lang('Website.testimonials_choose_slide')) ?>"
+                >
                     <?php foreach ($rashiTestimonials as $index => $rashi): ?>
 
                         <button
                             type="button"
                             class="vi-testimonials__dot<?= $index === 0 ? ' is-active' : '' ?>"
                             data-slide="<?= esc((string) $index) ?>"
-                            aria-label="Go to <?= esc($rashi['name']) ?> testimonial"
+                            aria-label="<?= esc(lang('Website.testimonials_go_to') . ' ' . $rashi['name'] . ' ' . lang('Website.testimonials_slide_description')) ?>"
                             aria-current="<?= $index === 0 ? 'true' : 'false' ?>"
                         ></button>
 
                     <?php endforeach; ?>
-
                 </div>
 
                 <button
                     type="button"
                     class="vi-testimonials__arrow vi-testimonials__next"
-                    aria-label="Next testimonial"
+                    aria-label="<?= esc(lang('Website.testimonials_next')) ?>"
                 >
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M9 18l6-6-6-6"/>
@@ -209,7 +221,9 @@ $rashiTestimonials = [
             <p class="vi-testimonials__counter" aria-live="polite">
                 <span class="vi-testimonials__current">01</span>
                 <span class="vi-testimonials__counter-line"></span>
-                <span>12 RASHIS</span>
+                <span>
+                    <?= esc(lang('Website.testimonials_rashi_count')) ?>
+                </span>
             </p>
 
         </div>
@@ -217,12 +231,11 @@ $rashiTestimonials = [
         <!-- Closing Message -->
         <div class="vi-testimonials__closing">
             <span>✦</span>
-            Authentic voices. Meaningful journeys. Timeless wisdom.
+            <?= esc(lang('Website.testimonials_closing_message')) ?>
             <span>✦</span>
         </div>
 
     </div>
-
 </section>
 
 <style>
@@ -834,7 +847,6 @@ $rashiTestimonials = [
 }
 </style>
 
-
 <script>
 (function () {
     'use strict';
@@ -870,6 +882,7 @@ $rashiTestimonials = [
     section.dataset.carouselReady = 'true';
 
     const total = originalCards.length;
+
     const reducedMotion = window.matchMedia(
         '(prefers-reduced-motion: reduce)'
     );
@@ -879,9 +892,11 @@ $rashiTestimonials = [
     let visibleCards = 3;
     let position = 3;
     let isAnimating = false;
+
     let startX = 0;
     let startY = 0;
     let pointerActive = false;
+
     let resizeTimer = null;
     let autoplayTimer = null;
 
@@ -895,8 +910,14 @@ $rashiTestimonials = [
 
     autoplayButton.type = 'button';
     autoplayButton.className = 'vi-testimonials__autoplay';
-    autoplayButton.textContent = 'Play';
-    autoplayButton.setAttribute('aria-label', 'Start automatic carousel scrolling');
+
+    autoplayButton.textContent = section.dataset.playText;
+
+    autoplayButton.setAttribute(
+        'aria-label',
+        section.dataset.playAria
+    );
+
     autoplayButton.setAttribute('aria-pressed', 'true');
 
     Object.assign(autoplayButton.style, {
@@ -922,6 +943,7 @@ $rashiTestimonials = [
     function getVisibleCards() {
         if (window.innerWidth <= 600) return 1;
         if (window.innerWidth <= 900) return 2;
+
         return 3;
     }
 
@@ -936,8 +958,10 @@ $rashiTestimonials = [
             .slice(-visibleCards)
             .map(function (card) {
                 const clone = card.cloneNode(true);
+
                 clone.setAttribute('aria-hidden', 'true');
                 clone.setAttribute('inert', '');
+
                 return clone;
             });
 
@@ -945,8 +969,10 @@ $rashiTestimonials = [
             .slice(0, visibleCards)
             .map(function (card) {
                 const clone = card.cloneNode(true);
+
                 clone.setAttribute('aria-hidden', 'true');
                 clone.setAttribute('inert', '');
+
                 return clone;
             });
 
@@ -959,6 +985,7 @@ $rashiTestimonials = [
         position = visibleCards;
 
         track.style.transition = 'none';
+
         updatePosition();
 
         track.getBoundingClientRect();
@@ -969,7 +996,10 @@ $rashiTestimonials = [
     }
 
     function updatePosition() {
-        const allCards = track.querySelectorAll('.vi-testimonial-card');
+        const allCards = track.querySelectorAll(
+            '.vi-testimonial-card'
+        );
+
         const currentCard = allCards[position];
 
         if (!currentCard) return;
@@ -1012,11 +1042,13 @@ $rashiTestimonials = [
         }
 
         track.style.transition = 'none';
+
         updatePosition();
 
         track.getBoundingClientRect();
 
         track.style.transition = '';
+
         isAnimating = false;
 
         updateControls();
@@ -1026,6 +1058,7 @@ $rashiTestimonials = [
         if (isAnimating) return;
 
         position += direction;
+
         isAnimating = true;
 
         if (reducedMotion.matches) {
@@ -1048,6 +1081,7 @@ $rashiTestimonials = [
         const target = ((index % total) + total) % total;
 
         position = visibleCards + target;
+
         isAnimating = true;
 
         if (reducedMotion.matches) {
@@ -1109,13 +1143,15 @@ $rashiTestimonials = [
     function updateAutoplayButton() {
         const paused = shouldPauseAutoplay();
 
-        autoplayButton.textContent = paused ? 'Play' : 'Pause';
+        autoplayButton.textContent = paused
+            ? section.dataset.playText
+            : section.dataset.pauseText;
 
         autoplayButton.setAttribute(
             'aria-label',
             paused
-                ? 'Start automatic carousel scrolling'
-                : 'Pause automatic carousel scrolling'
+                ? section.dataset.playAria
+                : section.dataset.pauseAria
         );
 
         autoplayButton.setAttribute(
@@ -1136,6 +1172,7 @@ $rashiTestimonials = [
 
     autoplayButton.addEventListener('click', function () {
         manuallyPaused = !manuallyPaused;
+
         refreshAutoplay();
     });
 
@@ -1143,27 +1180,34 @@ $rashiTestimonials = [
 
     viewport.addEventListener('pointerenter', function () {
         hoverPaused = true;
+
         refreshAutoplay();
     });
 
     viewport.addEventListener('pointerleave', function () {
         hoverPaused = false;
+
         refreshAutoplay();
     });
 
     section.addEventListener('focusin', function () {
         focusPaused = true;
+
         refreshAutoplay();
     });
 
     section.addEventListener('focusout', function () {
         setTimeout(function () {
             focusPaused = section.contains(document.activeElement);
+
             refreshAutoplay();
         }, 0);
     });
 
-    document.addEventListener('visibilitychange', refreshAutoplay);
+    document.addEventListener(
+        'visibilitychange',
+        refreshAutoplay
+    );
 
     if (typeof reducedMotion.addEventListener === 'function') {
         reducedMotion.addEventListener('change', function (event) {
@@ -1196,21 +1240,25 @@ $rashiTestimonials = [
     viewport.addEventListener('keydown', function (event) {
         if (event.key === 'ArrowRight') {
             event.preventDefault();
+
             move(1);
         }
 
         if (event.key === 'ArrowLeft') {
             event.preventDefault();
+
             move(-1);
         }
 
         if (event.key === 'Home') {
             event.preventDefault();
+
             goTo(0);
         }
 
         if (event.key === 'End') {
             event.preventDefault();
+
             goTo(total - 1);
         }
     });
@@ -1218,12 +1266,16 @@ $rashiTestimonials = [
     /* Touch and mouse swipe */
 
     viewport.addEventListener('pointerdown', function (event) {
-        if (event.pointerType === 'mouse' && event.button !== 0) {
+        if (
+            event.pointerType === 'mouse' &&
+            event.button !== 0
+        ) {
             return;
         }
 
         startX = event.clientX;
         startY = event.clientY;
+
         pointerActive = true;
     });
 
@@ -1258,6 +1310,7 @@ $rashiTestimonials = [
 
             if (getVisibleCards() !== oldVisible) {
                 position = getVisibleCards() + oldIndex;
+
                 buildTrack();
             } else {
                 updatePosition();
@@ -1272,4 +1325,3 @@ $rashiTestimonials = [
 
 })();
 </script>
-
