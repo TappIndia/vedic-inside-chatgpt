@@ -1,11 +1,8 @@
-
 <?php
 /**
- * VedicInsight — Website Footer
+ * VedicInsight — Multilingual Website Footer
  *
- * Independent homepage section.
- * Temporary text-only branding until the approved
- * production logo asset is prepared.
+ * Supports English and Hindi through Website language files.
  */
 ?>
 
@@ -15,50 +12,40 @@
 
         <div class="vi-footer__grid">
 
-            <!-- ==========================================
-                 COLUMN 1: BRAND
-            =========================================== -->
+            <!-- COLUMN 1: BRAND -->
             <div class="vi-footer__brand">
 
-                <a href="<?= base_url('/') ?>"
+                <a href="<?= site_url(service('request')->getLocale() . '/') ?>"
                    class="vi-footer__wordmark"
-                   aria-label="VedicInsight Home">
+                   aria-label="<?= esc(lang('Website.aria_home_link')) ?>">
 
                     <span class="vi-footer__brand-name">
                         Vedic<span>Insight</span>
                     </span>
 
                     <span class="vi-footer__brand-ornament"
-                          aria-hidden="true">
-                        ✦
-                    </span>
+                          aria-hidden="true">✦</span>
 
                 </a>
 
                 <p class="vi-footer__tagline">
-                    Discover <span>•</span>
-                    Understand <span>•</span>
-                    Transform
+                    <?= esc(lang('Website.site_tagline')) ?>
                 </p>
 
                 <div class="vi-footer__brand-divider"></div>
 
                 <p class="vi-footer__description">
-                    Blending the timeless wisdom of Vedic astrology
-                    with a thoughtful, contemporary approach to
-                    life's important questions.
+                    <?= esc(lang('Website.footer_brand_description')) ?>
                 </p>
 
             </div>
 
 
-            <!-- ==========================================
-                 COLUMN 2: EXPLORE
-            =========================================== -->
+            <!-- COLUMN 2: EXPLORE -->
             <div class="vi-footer__column">
 
                 <h3 class="vi-footer__heading">
-                    Explore
+                    <?= esc(lang('Website.footer_explore_heading')) ?>
                 </h3>
 
                 <span class="vi-footer__heading-line"></span>
@@ -66,27 +53,39 @@
                 <ul class="vi-footer__links">
 
                     <li>
-                        <a href="<?= base_url('/') ?>">Home</a>
+                        <a href="<?= site_url(service('request')->getLocale() . '/') ?>">
+                            <?= esc(lang('Website.nav_home')) ?>
+                        </a>
                     </li>
 
                     <li>
-                        <a href="#about-vedicinsight">About Us</a>
+                        <a href="#about-vedicinsight">
+                            <?= esc(lang('Website.nav_about')) ?>
+                        </a>
                     </li>
 
                     <li>
-                        <a href="#services">Our Services</a>
+                        <a href="#services">
+                            <?= esc(lang('Website.nav_services')) ?>
+                        </a>
                     </li>
 
                     <li>
-                        <a href="#pricing">Pricing</a>
+                        <a href="#pricing">
+                            <?= esc(lang('Website.nav_pricing')) ?>
+                        </a>
                     </li>
 
                     <li>
-                        <a href="#how-it-works">How It Works</a>
+                        <a href="#how-it-works">
+                            <?= esc(lang('Website.nav_how_it_works')) ?>
+                        </a>
                     </li>
 
                     <li>
-                        <a href="#contact">Contact Us</a>
+                        <a href="#contact">
+                            <?= esc(lang('Website.nav_contact')) ?>
+                        </a>
                     </li>
 
                 </ul>
@@ -94,13 +93,11 @@
             </div>
 
 
-            <!-- ==========================================
-                 COLUMN 3: OUR SERVICES
-            =========================================== -->
+            <!-- COLUMN 3: OUR SERVICES -->
             <div class="vi-footer__column">
 
                 <h3 class="vi-footer__heading">
-                    Our Services
+                    <?= esc(lang('Website.footer_services_heading')) ?>
                 </h3>
 
                 <span class="vi-footer__heading-line"></span>
@@ -108,39 +105,57 @@
                 <ul class="vi-footer__links">
 
                     <li>
-                        <a href="#services">Birth Chart Analysis</a>
+                        <a href="#services">
+                            <?= esc(lang('Website.footer_service_birth_chart')) ?>
+                        </a>
                     </li>
 
                     <li>
-                        <a href="#services">Kundli Matching</a>
+                        <a href="#services">
+                            <?= esc(lang('Website.footer_service_kundli_matching')) ?>
+                        </a>
                     </li>
 
                     <li>
-                        <a href="#services">Career &amp; Business Guidance</a>
+                        <a href="#services">
+                            <?= esc(lang('Website.footer_service_career_business')) ?>
+                        </a>
                     </li>
 
                     <li>
-                        <a href="#services">Marriage &amp; Relationship Guidance</a>
+                        <a href="#services">
+                            <?= esc(lang('Website.footer_service_marriage_relationship')) ?>
+                        </a>
                     </li>
 
                     <li>
-                        <a href="#services">Financial Astrology</a>
+                        <a href="#services">
+                            <?= esc(lang('Website.footer_service_financial_astrology')) ?>
+                        </a>
                     </li>
 
                     <li>
-                        <a href="#services">Horoscope &amp; Predictions</a>
+                        <a href="#services">
+                            <?= esc(lang('Website.footer_service_horoscope_predictions')) ?>
+                        </a>
                     </li>
 
                     <li>
-                        <a href="#services">Secret Partner Insights</a>
+                        <a href="#services">
+                            <?= esc(lang('Website.footer_service_secret_partner')) ?>
+                        </a>
                     </li>
 
                     <li>
-                        <a href="#services">Rival &amp; Opposition Insights</a>
+                        <a href="#services">
+                            <?= esc(lang('Website.footer_service_rival_opposition')) ?>
+                        </a>
                     </li>
 
                     <li>
-                        <a href="#services">Shatru Shanti &amp; Raksha Guidance</a>
+                        <a href="#services">
+                            <?= esc(lang('Website.footer_service_shatru_shanti')) ?>
+                        </a>
                     </li>
 
                 </ul>
@@ -148,13 +163,11 @@
             </div>
 
 
-            <!-- ==========================================
-                 COLUMN 4: INFORMATION
-            =========================================== -->
+            <!-- COLUMN 4: INFORMATION -->
             <div class="vi-footer__column">
 
                 <h3 class="vi-footer__heading">
-                    Information
+                    <?= esc(lang('Website.footer_information_heading')) ?>
                 </h3>
 
                 <span class="vi-footer__heading-line"></span>
@@ -162,25 +175,21 @@
                 <ul class="vi-footer__links">
 
                     <li>
-                        <a href="#faq">Frequently Asked Questions</a>
+                        <a href="#faq">
+                            <?= esc(lang('Website.footer_faq')) ?>
+                        </a>
                     </li>
 
                 </ul>
 
-                <!--
-                    Privacy Policy, Terms & Conditions and
-                    Refund & Cancellation Policy are intentionally
-                    omitted until their actual pages and routes exist.
-                -->
+                <!-- Legal links remain omitted until actual routes exist. -->
 
             </div>
 
         </div>
 
 
-        <!-- ==========================================
-             FOOTER DECORATIVE DIVIDER
-        =========================================== -->
+        <!-- DECORATIVE DIVIDER -->
         <div class="vi-footer__separator">
 
             <span class="vi-footer__separator-symbol"
@@ -189,21 +198,17 @@
         </div>
 
 
-        <!-- ==========================================
-             BOTTOM COPYRIGHT BAR
-        =========================================== -->
+        <!-- COPYRIGHT BAR -->
         <div class="vi-footer__bottom">
 
             <p class="vi-footer__copyright">
                 &copy; <?= date('Y') ?>
-                <span>VedicInsight.</span>
-                All rights reserved.
+                <span><?= esc(lang('Website.site_name')) ?>.</span>
+                <?= esc(lang('Website.footer_copyright_rights')) ?>
             </p>
 
             <p class="vi-footer__bottom-tagline">
-                Discover <span>•</span>
-                Understand <span>•</span>
-                Transform
+                <?= esc(lang('Website.site_tagline')) ?>
             </p>
 
         </div>
@@ -213,14 +218,10 @@
 </footer>
 
 
-<!-- ================================================
-     FOOTER-SPECIFIC STYLES
-================================================= -->
+<!-- FOOTER-SPECIFIC STYLES -->
 <style>
 
-    /* -----------------------------------------------
-       FOOTER FOUNDATION
-    ------------------------------------------------ */
+    /* FOOTER FOUNDATION */
 
     #vi-footer {
         --vi-footer-gold: var(--vi-accent, #C5A15B);
@@ -241,7 +242,7 @@
             );
 
         color: var(--vi-footer-text);
-        font-family: var(--vi-font-body, 'Inter', sans-serif);
+        font-family: inherit;
     }
 
 
@@ -252,9 +253,7 @@
     }
 
 
-    /* -----------------------------------------------
-       FOOTER CONTAINER
-    ------------------------------------------------ */
+    /* FOOTER CONTAINER */
 
     #vi-footer .vi-footer__container {
         position: relative;
@@ -267,9 +266,7 @@
     }
 
 
-    /* -----------------------------------------------
-       MAIN GRID
-    ------------------------------------------------ */
+    /* MAIN GRID */
 
     #vi-footer .vi-footer__grid {
         display: grid;
@@ -286,9 +283,7 @@
     }
 
 
-    /* -----------------------------------------------
-       BRAND COLUMN
-    ------------------------------------------------ */
+    /* BRAND COLUMN */
 
     #vi-footer .vi-footer__brand {
         max-width: 340px;
@@ -377,14 +372,24 @@
     }
 
 
-    /* -----------------------------------------------
-       COLUMN HEADINGS
-    ------------------------------------------------ */
+    /* HINDI TYPOGRAPHY */
+
+    html[lang="hi"] #vi-footer .vi-footer__tagline,
+    html[lang="hi"] #vi-footer .vi-footer__bottom-tagline {
+        letter-spacing: normal;
+        text-transform: none;
+    }
+
+
+    /* COLUMN HEADINGS */
 
     #vi-footer .vi-footer__heading {
         margin: 7px 0 15px;
 
-        font-family: var(--vi-font-heading, 'Cormorant Garamond', serif);
+        font-family:
+            var(--vi-font-heading, 'Cormorant Garamond'),
+            'Noto Sans Devanagari',
+            serif;
 
         color: var(--vi-footer-highlight);
 
@@ -408,9 +413,7 @@
     }
 
 
-    /* -----------------------------------------------
-       FOOTER LINKS
-    ------------------------------------------------ */
+    /* FOOTER LINKS */
 
     #vi-footer .vi-footer__links {
         display: flex;
@@ -467,9 +470,7 @@
     }
 
 
-    /* -----------------------------------------------
-       DECORATIVE SEPARATOR
-    ------------------------------------------------ */
+    /* DECORATIVE SEPARATOR */
 
     #vi-footer .vi-footer__separator {
         position: relative;
@@ -507,9 +508,7 @@
     }
 
 
-    /* -----------------------------------------------
-       COPYRIGHT BAR
-    ------------------------------------------------ */
+    /* COPYRIGHT BAR */
 
     #vi-footer .vi-footer__bottom {
         display: flex;
@@ -551,9 +550,7 @@
     }
 
 
-    /* -----------------------------------------------
-       TABLET
-    ------------------------------------------------ */
+    /* TABLET */
 
     @media (max-width: 1023px) {
 
@@ -573,9 +570,7 @@
     }
 
 
-    /* -----------------------------------------------
-       MOBILE
-    ------------------------------------------------ */
+    /* MOBILE */
 
     @media (max-width: 767px) {
 
@@ -638,9 +633,7 @@
     }
 
 
-    /* -----------------------------------------------
-       SMALL MOBILE
-    ------------------------------------------------ */
+    /* SMALL MOBILE */
 
     @media (max-width: 374px) {
 
@@ -668,9 +661,7 @@
     }
 
 
-    /* -----------------------------------------------
-       REDUCED MOTION
-    ------------------------------------------------ */
+    /* REDUCED MOTION */
 
     @media (prefers-reduced-motion: reduce) {
 

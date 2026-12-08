@@ -484,4 +484,54 @@ return [
 
     'final_cta_explore_services' => 'हमारी सेवाएँ देखें',
 
+
+    // --------------------------------------------------
+    // Footer — Brand
+    // --------------------------------------------------
+
+    'footer_brand_description' => 'वैदिक ज्योतिष के शाश्वत ज्ञान को जीवन के महत्वपूर्ण प्रश्नों के प्रति एक संवेदनशील और आधुनिक दृष्टिकोण के साथ जोड़ते हैं।',
+
+
+    // --------------------------------------------------
+    // Footer — Column Headings
+    // --------------------------------------------------
+
+    'footer_explore_heading' => 'अन्वेषण करें',
+
+    'footer_services_heading' => 'हमारी सेवाएं',
+
+    'footer_information_heading' => 'महत्वपूर्ण जानकारी',
+
+
+    // --------------------------------------------------
+    // Footer — Services
+    // --------------------------------------------------
+
+    'footer_service_birth_chart' => 'जन्म कुंडली विश्लेषण',
+
+    'footer_service_kundli_matching' => 'कुंडली मिलान',
+
+    'footer_service_career_business' => 'करियर और व्यवसाय मार्गदर्शन',
+
+    'footer_service_marriage_relationship' => 'विवाह और संबंध मार्गदर्शन',
+
+    'footer_service_financial_astrology' => 'वित्तीय ज्योतिष',
+
+    'footer_service_horoscope_predictions' => 'राशिफल और भविष्यफल',
+
+    'footer_service_secret_partner' => 'गुप्त साथी संबंधी जानकारी',
+
+    'footer_service_rival_opposition' => 'प्रतिद्वंद्वी और विरोधियों से जुड़ी जानकारी',
+
+    'footer_service_shatru_shanti' => 'शत्रु शांति और सुरक्षा मार्गदर्शन',
+
+
+    // --------------------------------------------------
+    // Footer — Information
+    // --------------------------------------------------
+
+    'footer_faq' => 'अक्सर पूछे जाने वाले प्रश्न',
+
+    'footer_copyright_rights' => 'सर्वाधिकार सुरक्षित।',
+
 ];

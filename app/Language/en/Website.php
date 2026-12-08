@@ -378,6 +378,55 @@ return [
     'final_cta_explore_services' => 'Explore Our Services',
 
     // --------------------------------------------------
+    // Footer — Brand
+    // --------------------------------------------------
+
+    'footer_brand_description' => 'Blending the timeless wisdom of Vedic astrology with a thoughtful, contemporary approach to life’s important questions.',
+
+
+    // --------------------------------------------------
+    // Footer — Column Headings
+    // --------------------------------------------------
+
+    'footer_explore_heading' => 'Explore',
+
+    'footer_services_heading' => 'Our Services',
+
+    'footer_information_heading' => 'Information',
+
+
+    // --------------------------------------------------
+    // Footer — Services
+    // --------------------------------------------------
+
+    'footer_service_birth_chart' => 'Birth Chart Analysis',
+
+    'footer_service_kundli_matching' => 'Kundli Matching',
+
+    'footer_service_career_business' => 'Career & Business Guidance',
+
+    'footer_service_marriage_relationship' => 'Marriage & Relationship Guidance',
+
+    'footer_service_financial_astrology' => 'Financial Astrology',
+
+    'footer_service_horoscope_predictions' => 'Horoscope & Predictions',
+
+    'footer_service_secret_partner' => 'Secret Partner Insights',
+
+    'footer_service_rival_opposition' => 'Rival & Opposition Insights',
+
+    'footer_service_shatru_shanti' => 'Shatru Shanti & Protection Guidance',
+
+
+    // --------------------------------------------------
+    // Footer — Information
+    // --------------------------------------------------
+
+    'footer_faq' => 'Frequently Asked Questions',
+
+    'footer_copyright_rights' => 'All rights reserved.',
+
+    // --------------------------------------------------
     // Homepage SEO Metadata
     // --------------------------------------------------
 
