@@ -18,25 +18,25 @@
 // Editable package configuration.
 $pricingPlans = [
     [
-        'name' => 'Kundali Essentials',
+        'name' => lang('Website.pricing_plan_1_name'),
         'price' => '499',
-        'position' => 'Essential Guidance',
+        'position' => lang('Website.pricing_plan_1_position'),
         'featured' => false,
         'icon' => 'lotus',
         'features' => [],
     ],
     [
-        'name' => 'Complete Life Analysis',
+        'name' => lang('Website.pricing_plan_2_name'),
         'price' => '999',
-        'position' => 'Complete Guidance',
+        'position' => lang('Website.pricing_plan_2_position'),
         'featured' => true,
         'icon' => 'mandala',
         'features' => [],
     ],
     [
-        'name' => 'Premium Personal Guidance',
+        'name' => lang('Website.pricing_plan_3_name'),
         'price' => '1,499',
-        'position' => 'Premium Guidance',
+        'position' => lang('Website.pricing_plan_3_position'),
         'featured' => false,
         'icon' => 'crown',
         'features' => [],
@@ -57,13 +57,13 @@ $pricingPlans = [
 
             <span class="vi-pricing__eyebrow">
                 <span class="vi-pricing__eyebrow-line"></span>
-                CONSULTATION PLANS
+                <?= esc(lang('Website.pricing_eyebrow')) ?>
                 <span class="vi-pricing__eyebrow-line"></span>
             </span>
 
             <h2 id="vi-pricing-title" class="vi-pricing__title">
-                Choose the Guidance
-                <span>That Suits You</span>
+                <?= esc(lang('Website.pricing_title_first')) ?>
+                <span><?= esc(lang('Website.pricing_title_highlight')) ?></span>
             </h2>
 
             <div class="vi-pricing__divider" aria-hidden="true">
@@ -73,9 +73,7 @@ $pricingPlans = [
             </div>
 
             <p class="vi-pricing__description">
-                Discover consultation options designed to help you
-                explore your life's questions through the wisdom
-                of Vedic astrology.
+                <?= esc(lang('Website.pricing_description')) ?>
             </p>
 
         </header>
@@ -95,7 +93,7 @@ $pricingPlans = [
                     <?php if ($plan['featured']): ?>
                         <div class="vi-pricing__popular">
                             <span>✦</span>
-                            MOST POPULAR
+                            <?= esc(lang('Website.pricing_popular')) ?>
                             <span>✦</span>
                         </div>
                     <?php endif; ?>
@@ -163,7 +161,7 @@ $pricingPlans = [
                         </div>
 
                         <span class="vi-pricing__price-caption">
-                            Consultation Plan
+                            <?= esc(lang('Website.pricing_price_caption')) ?>
                         </span>
 
                         <div class="vi-pricing__card-divider"></div>
@@ -185,8 +183,7 @@ $pricingPlans = [
                             <?php else: ?>
 
                                 <p class="vi-pricing__pending">
-                                    Package inclusions will be
-                                    announced after final approval.
+                                    <?= esc(lang('Website.pricing_features_pending')) ?>
                                 </p>
 
                             <?php endif; ?>
@@ -198,9 +195,9 @@ $pricingPlans = [
                             href="#"
                             class="vi-pricing__button
                             <?= $plan['featured'] ? 'vi-pricing__button--featured' : '' ?>"
-                            aria-label="Choose <?= esc($plan['name']) ?>"
+                            aria-label="<?= esc(lang('Website.pricing_choose_plan_aria', [$plan['name']])) ?>"
                         >
-                            <span>Choose This Plan</span>
+                            <span><?= esc(lang('Website.pricing_choose_plan')) ?></span>
                             <span class="vi-pricing__button-arrow" aria-hidden="true">→</span>
                         </a>
 
@@ -219,7 +216,7 @@ $pricingPlans = [
         <!-- Supporting Note -->
         <p class="vi-pricing__footer-note">
             <span aria-hidden="true">✧</span>
-            Transparent pricing. Thoughtful guidance. Ancient wisdom.
+            <?= esc(lang('Website.pricing_footer_note')) ?>
             <span aria-hidden="true">✧</span>
         </p>
 

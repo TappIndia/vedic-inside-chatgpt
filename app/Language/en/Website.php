@@ -157,6 +157,47 @@ return [
 
 
     // --------------------------------------------------
+    // Pricing Section
+    // --------------------------------------------------
+
+    'pricing_eyebrow' => 'CONSULTATION PLANS',
+
+    'pricing_title_first' => 'Choose the Guidance',
+
+    'pricing_title_highlight' => 'That Suits You',
+
+    'pricing_description' => 'Discover consultation options designed to help you explore life’s questions through the wisdom of Vedic astrology.',
+
+    // Pricing Plans
+    'pricing_plan_1_name' => 'Kundali Essentials',
+
+    'pricing_plan_1_position' => 'Essential Guidance',
+
+    'pricing_plan_2_name' => 'Complete Life Analysis',
+
+    'pricing_plan_2_position' => 'Complete Guidance',
+
+    'pricing_plan_3_name' => 'Premium Personal Guidance',
+
+    'pricing_plan_3_position' => 'Premium Guidance',
+
+    // Pricing Labels
+    'pricing_popular' => 'MOST POPULAR',
+
+    'pricing_price_caption' => 'Consultation Plan',
+
+    'pricing_features_pending' => 'Package inclusions will be announced after final approval.',
+
+    // Pricing CTA and Accessibility
+    'pricing_choose_plan' => 'Choose This Plan',
+
+    'pricing_choose_plan_aria' => 'Choose {0}',
+
+    // Pricing Footer
+    'pricing_footer_note' => 'Transparent pricing. Thoughtful guidance. Ancient wisdom.',
+
+
+    // --------------------------------------------------
     // Homepage SEO Metadata
     // --------------------------------------------------
 

@@ -263,4 +263,45 @@ return [
     'services_cta_aria' => '{0} के बारे में जानें',
 
 
+    // --------------------------------------------------
+    // Pricing Section
+    // --------------------------------------------------
+
+    'pricing_eyebrow' => 'परामर्श योजनाएँ',
+
+    'pricing_title_first' => 'अपने लिए चुनें',
+
+    'pricing_title_highlight' => 'उपयुक्त मार्गदर्शन',
+
+    'pricing_description' => 'वैदिक ज्योतिष के ज्ञान के माध्यम से जीवन से जुड़े अपने प्रश्नों को समझने के लिए उपयुक्त परामर्श विकल्प चुनें।',
+
+    // Pricing Plans
+    'pricing_plan_1_name' => 'कुंडली एसेंशियल्स',
+
+    'pricing_plan_1_position' => 'आवश्यक मार्गदर्शन',
+
+    'pricing_plan_2_name' => 'संपूर्ण जीवन विश्लेषण',
+
+    'pricing_plan_2_position' => 'समग्र मार्गदर्शन',
+
+    'pricing_plan_3_name' => 'प्रीमियम व्यक्तिगत मार्गदर्शन',
+
+    'pricing_plan_3_position' => 'विशेष व्यक्तिगत मार्गदर्शन',
+
+    // Pricing Labels
+    'pricing_popular' => 'सबसे लोकप्रिय',
+
+    'pricing_price_caption' => 'परामर्श योजना',
+
+    'pricing_features_pending' => 'पैकेज में शामिल सुविधाओं की जानकारी अंतिम स्वीकृति के बाद घोषित की जाएगी।',
+
+    // Pricing CTA and Accessibility
+    'pricing_choose_plan' => 'यह योजना चुनें',
+
+    'pricing_choose_plan_aria' => '{0} योजना चुनें',
+
+    // Pricing Footer
+    'pricing_footer_note' => 'पारदर्शी मूल्य। विचारपूर्ण मार्गदर्शन। प्राचीन ज्ञान।',
+
+
 ];
