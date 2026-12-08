@@ -178,4 +178,25 @@ return [
 
     'trust_insights' => 'Insights',
 
+
+    // --------------------------------------------------
+    // About VedicInsight
+    // --------------------------------------------------
+
+    'about_eyebrow' => 'THE VEDICINSIGHT APPROACH',
+
+    'about_title_first' => 'Ancient Wisdom.',
+
+    'about_title_second' => 'Deeper Understanding.',
+
+    'about_description_1' => 'Vedic astrology offers an ancient framework for exploring life\'s patterns, understanding yourself, and reflecting on the influences that shape your journey.',
+
+    'about_description_2' => 'At VedicInsight, we approach this traditional knowledge through thoughtful interpretation and personalized guidance, making its concepts easier to understand and relate to your own experiences.',
+
+    'about_description_3' => 'Whether you are exploring important life questions or considering a personal decision, our approach encourages deeper reflection and a more meaningful understanding of your path.',
+
+    'about_cta' => 'Discover Our Approach',
+
+    'about_cta_aria_label' => 'Discover the VedicInsight approach',
+
 ];
