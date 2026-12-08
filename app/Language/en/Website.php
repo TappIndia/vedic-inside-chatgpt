@@ -329,6 +329,40 @@ return [
 
     'testimonials_pause_aria' => 'Pause automatic carousel scrolling',
 
+        // --------------------------------------------------
+    // FAQ Section
+    // --------------------------------------------------
+
+    'faq_eyebrow' => 'NEED CLARITY?',
+
+    'faq_heading' => 'Frequently Asked Questions',
+
+    'faq_description' => 'Find answers to common questions about VedicInsight and our astrology consultation services.',
+
+    'faq_question_1' => 'What is Vedic astrology?',
+    'faq_answer_1' => 'Vedic astrology, also known as Jyotish Shastra, is an ancient Indian system of astrology that studies planetary positions and their relationship with different aspects of human life.',
+
+    'faq_question_2' => 'What is a birth chart (Kundli)?',
+    'faq_answer_2' => 'A birth chart is a map of planetary positions calculated using a person\'s date, time and place of birth. It is traditionally used to interpret personality, life themes and planetary influences.',
+
+    'faq_question_3' => 'How accurate is Vedic astrology?',
+    'faq_answer_3' => 'Astrological interpretations depend on the accuracy of birth details and the interpretive approach used. Astrology is a traditional belief system and should not be considered a scientifically proven method of predicting future events.',
+
+    'faq_question_4' => 'Why is my exact birth time important?',
+    'faq_answer_4' => 'Birth time helps determine the Ascendant (Lagna), house positions and other important chart details. Even small differences can sometimes change certain interpretations.',
+
+    'faq_question_5' => 'Can Vedic astrology provide career guidance?',
+    'faq_answer_5' => 'Traditional Vedic astrology examines planetary placements, houses and periods associated with career and professional development. Such interpretations can offer reflection, but should not replace practical career planning.',
+
+    'faq_question_6' => 'Can astrology help with marriage compatibility?',
+    'faq_answer_6' => 'Vedic astrology traditionally uses Kundli matching to examine compatibility factors between prospective partners. It can be considered one perspective alongside mutual understanding, values and communication.',
+
+    'faq_question_7' => 'What are planetary remedies in Vedic astrology?',
+    'faq_answer_7' => 'Traditional remedies may include mantras, prayers, charity, spiritual practices and other culturally established observances. Their suitability varies, and specific outcomes are not guaranteed.',
+
+    'faq_question_8' => 'Can Vedic astrology predict my future?',
+    'faq_answer_8' => 'Vedic astrology offers traditional interpretations of planetary periods and possible life themes. It should not be treated as a guarantee of future events. Personal choices and circumstances remain important.',
+
 
     // --------------------------------------------------
     // Homepage SEO Metadata

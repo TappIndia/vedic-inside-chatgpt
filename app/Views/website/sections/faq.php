@@ -5,71 +5,44 @@
  * File: app/Views/website/sections/faq.php
  *
  * Section-specific HTML, CSS and JavaScript.
- *
- * IMPORTANT:
- * No approved FAQ answers are currently available.
- * Keep all unapproved content unpublished.
+ * All user-facing text uses CodeIgniter language translations.
  */
 
-// Only approved FAQs may be added to this array.
-
+// Approved FAQ content using shared language files.
 $approvedFaqs = [
     [
-        'question' => 'What is Vedic astrology?',
-        'answer' => 'Vedic astrology, also known as Jyotish Shastra, is an ancient Indian system of astrology that studies planetary positions and their relationship with different aspects of human life.',
+        'question' => lang('Website.faq_question_1'),
+        'answer'   => lang('Website.faq_answer_1'),
     ],
     [
-        'question' => 'What is a birth chart (Kundli)?',
-        'answer' => 'A birth chart is a map of planetary positions calculated using a person\'s date, time and place of birth. It is traditionally used to interpret personality, life themes and planetary influences.',
+        'question' => lang('Website.faq_question_2'),
+        'answer'   => lang('Website.faq_answer_2'),
     ],
     [
-        'question' => 'How accurate is Vedic astrology?',
-        'answer' => 'Astrological interpretations depend on the accuracy of birth details and the interpretive approach used. Astrology is a traditional belief system and should not be considered a scientifically proven method of predicting future events.',
+        'question' => lang('Website.faq_question_3'),
+        'answer'   => lang('Website.faq_answer_3'),
     ],
     [
-        'question' => 'Why is my exact birth time important?',
-        'answer' => 'Birth time helps determine the Ascendant (Lagna), house positions and other important chart details. Even small differences can sometimes change certain interpretations.',
+        'question' => lang('Website.faq_question_4'),
+        'answer'   => lang('Website.faq_answer_4'),
     ],
     [
-        'question' => 'Can Vedic astrology provide career guidance?',
-        'answer' => 'Traditional Vedic astrology examines planetary placements, houses and periods associated with career and professional development. Such interpretations can offer reflection, but should not replace practical career planning.',
+        'question' => lang('Website.faq_question_5'),
+        'answer'   => lang('Website.faq_answer_5'),
     ],
     [
-        'question' => 'Can astrology help with marriage compatibility?',
-        'answer' => 'Vedic astrology traditionally uses Kundli matching to examine compatibility factors between prospective partners. It can be considered one perspective alongside mutual understanding, values and communication.',
+        'question' => lang('Website.faq_question_6'),
+        'answer'   => lang('Website.faq_answer_6'),
     ],
     [
-        'question' => 'What are planetary remedies in Vedic astrology?',
-        'answer' => 'Traditional remedies may include mantras, prayers, charity, spiritual practices and other culturally established observances. Their suitability varies, and specific outcomes are not guaranteed.',
+        'question' => lang('Website.faq_question_7'),
+        'answer'   => lang('Website.faq_answer_7'),
     ],
     [
-        'question' => 'Can Vedic astrology predict my future?',
-        'answer' => 'Vedic astrology offers traditional interpretations of planetary periods and possible life themes. It should not be treated as a guarantee of future events. Personal choices and circumstances remain important.',
+        'question' => lang('Website.faq_question_8'),
+        'answer'   => lang('Website.faq_answer_8'),
     ],
 ];
-
-
-/*
-|--------------------------------------------------------------------------
-| Pending FAQ Content — For Future Approval
-|--------------------------------------------------------------------------
-|
-| The following questions are design/content suggestions only.
-| They must not be added to $approvedFaqs until the business approves
-| both the questions and their corresponding answers.
-|
-| Suggested questions:
-|
-| 1. What is Vedic astrology?
-| 2. How do I book a consultation?
-| 3. Is my personal information safe?
-| 4. What are the consultation charges?
-| 5. Can I consult online?
-|
-| Answers and business policies require verification.
-|
-|--------------------------------------------------------------------------
-*/
 ?>
 
 <section
@@ -83,16 +56,15 @@ $approvedFaqs = [
         <div class="vi-faq-heading">
 
             <span class="vi-faq-eyebrow">
-                NEED CLARITY?
+                <?= esc(lang('Website.faq_eyebrow')) ?>
             </span>
 
             <h2 id="vi-faq-heading">
-                Frequently Asked Questions
+                <?= esc(lang('Website.faq_heading')) ?>
             </h2>
 
             <p>
-                Find answers to common questions about VedicInsight
-                and our astrology consultation services.
+                <?= esc(lang('Website.faq_description')) ?>
             </p>
 
             <div class="vi-faq-heading-decoration" aria-hidden="true">
