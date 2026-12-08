@@ -28,17 +28,17 @@
 
             <div class="vi-why__eyebrow">
                 <span></span>
-                THE VEDICINSIGHT DIFFERENCE
+                <?= esc(lang('Website.why_eyebrow')) ?>
                 <span></span>
             </div>
 
             <h2 id="vi-why-title" class="vi-why__title">
-                Why Choose <span>VedicInsight?</span>
+                <?= esc(lang('Website.why_title_prefix')) ?>
+                <span><?= esc(lang('Website.why_title_brand')) ?></span>
             </h2>
 
             <p class="vi-why__description">
-                A thoughtful approach to Vedic astrology, focused on
-                understanding, clarity and personalised guidance.
+                <?= esc(lang('Website.why_description')) ?>
             </p>
 
             <div class="vi-why__ornament" aria-hidden="true">
@@ -77,11 +77,10 @@
                     </svg>
                 </div>
 
-                <h3>Rooted in Vedic Tradition</h3>
+                <h3><?= esc(lang('Website.why_feature_1_title')) ?></h3>
 
                 <p>
-                    Draw upon the principles and traditional framework
-                    of Vedic astrology to explore life's questions.
+                    <?= esc(lang('Website.why_feature_1_description')) ?>
                 </p>
 
                 <span class="vi-why__number">01</span>
@@ -112,11 +111,10 @@
                     </svg>
                 </div>
 
-                <h3>Personalised Interpretation</h3>
+                <h3><?= esc(lang('Website.why_feature_2_title')) ?></h3>
 
                 <p>
-                    Explore astrological insights with attention to
-                    your individual questions and circumstances.
+                    <?= esc(lang('Website.why_feature_2_description')) ?>
                 </p>
 
                 <span class="vi-why__number">02</span>
@@ -149,11 +147,10 @@
                     </svg>
                 </div>
 
-                <h3>Clear and Thoughtful Guidance</h3>
+                <h3><?= esc(lang('Website.why_feature_3_title')) ?></h3>
 
                 <p>
-                    Understand complex astrological concepts through
-                    explanations that are easier to follow.
+                    <?= esc(lang('Website.why_feature_3_description')) ?>
                 </p>
 
                 <span class="vi-why__number">03</span>
@@ -187,11 +184,10 @@
                     </svg>
                 </div>
 
-                <h3>Confidential Consultations</h3>
+                <h3><?= esc(lang('Website.why_feature_4_title')) ?></h3>
 
                 <p>
-                    Personal questions and consultation discussions
-                    are approached with discretion and respect.
+                    <?= esc(lang('Website.why_feature_4_description')) ?>
                 </p>
 
                 <span class="vi-why__number">04</span>
@@ -218,11 +214,10 @@
                     </svg>
                 </div>
 
-                <h3>Multiple Areas of Guidance</h3>
+                <h3><?= esc(lang('Website.why_feature_5_title')) ?></h3>
 
                 <p>
-                    Explore different aspects of life through the
-                    available Vedic astrology services.
+                    <?= esc(lang('Website.why_feature_5_description')) ?>
                 </p>
 
                 <span class="vi-why__number">05</span>
@@ -249,11 +244,10 @@
                     </svg>
                 </div>
 
-                <h3>A Respectful Approach</h3>
+                <h3><?= esc(lang('Website.why_feature_6_title')) ?></h3>
 
                 <p>
-                    Receive guidance without fear-based messaging,
-                    pressure or exaggerated promises.
+                    <?= esc(lang('Website.why_feature_6_description')) ?>
                 </p>
 
                 <span class="vi-why__number">06</span>
@@ -264,7 +258,9 @@
 
         <div class="vi-why__footer">
             <span></span>
-            <p>Ancient Wisdom <i>•</i> Thoughtful Understanding <i>•</i> Personal Guidance</p>
+            <p><?= esc(lang('Website.why_footer_ancient_wisdom')) ?> <i>•</i>
+                <?= esc(lang('Website.why_footer_thoughtful_understanding')) ?> <i>•</i>
+                <?= esc(lang('Website.why_footer_personal_guidance')) ?></p>
             <span></span>
         </div>
 

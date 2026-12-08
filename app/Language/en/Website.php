@@ -196,6 +196,50 @@ return [
     // Pricing Footer
     'pricing_footer_note' => 'Transparent pricing. Thoughtful guidance. Ancient wisdom.',
 
+    
+    // --------------------------------------------------
+    // Why Choose VedicInsight Section
+    // --------------------------------------------------
+
+    'why_eyebrow' => 'THE VEDICINSIGHT DIFFERENCE',
+
+    'why_title_prefix' => 'Why Choose',
+
+    'why_title_brand' => 'VedicInsight?',
+
+    'why_description' => 'A thoughtful approach to Vedic astrology, focused on understanding, clarity and personalised guidance.',
+
+    // Feature 1
+    'why_feature_1_title' => 'Rooted in Vedic Tradition',
+    'why_feature_1_description' => 'Draw upon the principles and traditional framework of Vedic astrology to explore life’s questions.',
+
+    // Feature 2
+    'why_feature_2_title' => 'Personalised Interpretation',
+    'why_feature_2_description' => 'Explore astrological insights with attention to your individual questions and circumstances.',
+
+    // Feature 3
+    'why_feature_3_title' => 'Clear and Thoughtful Guidance',
+    'why_feature_3_description' => 'Understand complex astrological concepts through explanations that are easier to follow.',
+
+    // Feature 4
+    'why_feature_4_title' => 'Confidential Consultations',
+    'why_feature_4_description' => 'Personal questions and consultation discussions are approached with discretion and respect.',
+
+    // Feature 5
+    'why_feature_5_title' => 'Multiple Areas of Guidance',
+    'why_feature_5_description' => 'Explore different aspects of life through the available Vedic astrology services.',
+
+    // Feature 6
+    'why_feature_6_title' => 'A Respectful Approach',
+    'why_feature_6_description' => 'Receive guidance without fear-based messaging, pressure or exaggerated promises.',
+
+    // Footer
+    'why_footer_ancient_wisdom' => 'Ancient Wisdom',
+
+    'why_footer_thoughtful_understanding' => 'Thoughtful Understanding',
+
+    'why_footer_personal_guidance' => 'Personal Guidance',
+
 
     // --------------------------------------------------
     // Homepage SEO Metadata
