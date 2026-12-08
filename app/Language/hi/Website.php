@@ -69,6 +69,8 @@ return [
 
     'language_unavailable' => 'यह भाषा अभी उपलब्ध नहीं है।',
 
+    'language_switching_disabled' => 'अभी केवल अंग्रेज़ी और हिंदी में भाषा बदलने की सुविधा उपलब्ध है।',
+
 
     // --------------------------------------------------
     // Common Website Actions

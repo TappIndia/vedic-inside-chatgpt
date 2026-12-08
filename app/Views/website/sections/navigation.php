@@ -1,4 +1,3 @@
-
 <?php
 /**
  * VedicInsight — Main Navigation
@@ -7,6 +6,8 @@
  * Language switching remains disabled until genuine
  * multilingual routing is implemented.
  */
+
+$currentLocale = service('request')->getLocale();
 ?>
 
 <header id="vi-navigation" class="vi-navigation">
@@ -16,36 +17,36 @@
         <a
             href="#home"
             class="vi-navigation__brand"
-            aria-label="VedicInsight Home"
+            aria-label="<?= esc(lang('Website.aria_home_link')) ?>"
         >
-            <span class="vi-navigation__brand-name">VedicInsight</span>
+            <span class="vi-navigation__brand-name"><?= esc(lang('Website.site_name')) ?></span>
             <span class="vi-navigation__brand-tagline">
-                Discover <span>•</span> Understand <span>•</span> Transform
+                <?= esc(lang('Website.site_tagline')) ?>
             </span>
         </a>
 
         <!-- Desktop Navigation -->
         <nav
             class="vi-navigation__desktop"
-            aria-label="Main navigation"
+            aria-label="<?= esc(lang('Website.nav_main_label')) ?>"
         >
             <a href="#home" class="vi-navigation__link" aria-current="page">
-                Home
+                <?= esc(lang('Website.nav_home')) ?>
             </a>
             <a href="#about" class="vi-navigation__link">
-                About Us
+                <?= esc(lang('Website.nav_about')) ?>
             </a>
             <a href="#services" class="vi-navigation__link">
-                Services
+                <?= esc(lang('Website.nav_services')) ?>
             </a>
             <a href="#pricing" class="vi-navigation__link">
-                Pricing
+                <?= esc(lang('Website.nav_pricing')) ?>
             </a>
             <a href="#how-it-works" class="vi-navigation__link">
-                How It Works
+                <?= esc(lang('Website.nav_how_it_works')) ?>
             </a>
             <a href="#contact" class="vi-navigation__link">
-                Contact
+                <?= esc(lang('Website.nav_contact')) ?>
             </a>
         </nav>
 
@@ -53,30 +54,33 @@
         <div class="vi-navigation__actions">
 
             <label class="vi-navigation__language-label">
-                <span class="vi-navigation__sr-only">Choose language</span>
+                <span class="vi-navigation__sr-only">
+                    <?= esc(lang('Website.language_choose')) ?>
+                </span>
 
                 <select
                     class="vi-navigation__language"
-                    disabled
-                    aria-disabled="true"
-                    aria-describedby="vi-language-note"
+                    aria-label="<?= esc(lang('Website.language_choose')) ?>"
+                    onchange="if (this.value) window.location.href = this.value;"
                 >
-                    <option value="en" selected>English</option>
-                    <option value="hi">हिन्दी</option>
-                    <option value="mr">मराठी</option>
-                    <option value="kn">ಕನ್ನಡ</option>
-                    <option value="ta">தமிழ்</option>
-                    <option value="te">తెలుగు</option>
-                    <option value="ml">മലയാളം</option>
+                    <option
+                        value="<?= esc(base_url('en/')) ?>"
+                        <?= $currentLocale === 'en' ? 'selected' : '' ?>
+                    >English</option>
+
+                    <option
+                        value="<?= esc(base_url('hi/')) ?>"
+                        <?= $currentLocale === 'hi' ? 'selected' : '' ?>
+                    >हिन्दी</option>
                 </select>
             </label>
 
             <a
                 href="#"
                 class="vi-navigation__cta"
-                aria-label="Book a Consultation"
+                aria-label="<?= esc(lang('Website.cta_book_consultation')) ?>"
             >
-                Book a Consultation
+                <?= esc(lang('Website.cta_book_consultation')) ?>
                 <span aria-hidden="true">↗</span>
             </a>
         </div>
@@ -85,7 +89,7 @@
         <button
             type="button"
             class="vi-navigation__toggle"
-            aria-label="Open navigation menu"
+            aria-label="<?= esc(lang('Website.aria_open_navigation')) ?>"
             aria-expanded="false"
             aria-controls="vi-mobile-navigation"
         >
@@ -101,38 +105,39 @@
         class="vi-navigation__mobile"
         hidden
     >
-        <nav aria-label="Mobile navigation">
+        <nav aria-label="<?= esc(lang('Website.nav_mobile_label')) ?>">
             <a href="#home" class="vi-navigation__mobile-link" aria-current="page">
-                Home
+                <?= esc(lang('Website.nav_home')) ?>
             </a>
             <a href="#about" class="vi-navigation__mobile-link">
-                About Us
+                <?= esc(lang('Website.nav_about')) ?>
             </a>
             <a href="#services" class="vi-navigation__mobile-link">
-                Services
+                <?= esc(lang('Website.nav_services')) ?>
             </a>
             <a href="#pricing" class="vi-navigation__mobile-link">
-                Pricing
+                <?= esc(lang('Website.nav_pricing')) ?>
             </a>
             <a href="#how-it-works" class="vi-navigation__mobile-link">
-                How It Works
+                <?= esc(lang('Website.nav_how_it_works')) ?>
             </a>
             <a href="#contact" class="vi-navigation__mobile-link">
-                Contact
+                <?= esc(lang('Website.nav_contact')) ?>
             </a>
         </nav>
 
         <div class="vi-navigation__mobile-actions">
             <label class="vi-navigation__mobile-language-label">
-                <span>Language</span>
+                <span><?= esc(lang('Website.language_label')) ?></span>
+
                 <select
                     class="vi-navigation__language vi-navigation__mobile-language"
                     disabled
                     aria-disabled="true"
                     aria-describedby="vi-language-note"
                 >
-                    <option value="en" selected>English</option>
-                    <option value="hi">हिन्दी</option>
+                    <option value="en" <?= $currentLocale === 'en' ? 'selected' : '' ?>>English</option>
+                    <option value="hi" <?= $currentLocale === 'hi' ? 'selected' : '' ?>>हिन्दी</option>
                     <option value="mr">मराठी</option>
                     <option value="kn">ಕನ್ನಡ</option>
                     <option value="ta">தமிழ்</option>
@@ -142,15 +147,14 @@
             </label>
 
             <a href="#" class="vi-navigation__cta vi-navigation__mobile-cta">
-                Book a Consultation
+                <?= esc(lang('Website.cta_book_consultation')) ?>
                 <span aria-hidden="true">↗</span>
             </a>
         </div>
     </div>
 
     <span id="vi-language-note" class="vi-navigation__sr-only">
-        Additional languages are displayed for future support.
-        Language switching is not currently available.
+        <?= esc(lang('Website.language_switching_disabled')) ?>
     </span>
 </header>
 
@@ -297,7 +301,7 @@
         font-family: "Inter", sans-serif;
         font-size: 11px;
         opacity: 0.78;
-        cursor: not-allowed;
+        cursor: pointer;
     }
 
     #vi-navigation .vi-navigation__language:disabled {
@@ -502,6 +506,17 @@
         }
     }
 
+    /* Hindi typography uses the font already loaded by the shared layout. */
+    html[lang="hi"] #vi-navigation .vi-navigation__brand-tagline,
+    html[lang="hi"] #vi-navigation .vi-navigation__link,
+    html[lang="hi"] #vi-navigation .vi-navigation__language,
+    html[lang="hi"] #vi-navigation .vi-navigation__cta,
+    html[lang="hi"] #vi-navigation .vi-navigation__mobile-link,
+    html[lang="hi"] #vi-navigation .vi-navigation__mobile-language-label {
+        font-family: "Noto Sans Devanagari", "Inter", sans-serif;
+        letter-spacing: normal;
+    }
+
     @media (prefers-reduced-motion: reduce) {
         #vi-navigation *,
         #vi-navigation *::before,
@@ -533,13 +548,19 @@
         const openMenu = () => {
             panel.hidden = false;
             toggle.setAttribute('aria-expanded', 'true');
-            toggle.setAttribute('aria-label', 'Close navigation menu');
+            toggle.setAttribute(
+                'aria-label',
+                <?= json_encode(lang('Website.aria_close_navigation'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?>
+            );
         };
 
         const closeMenu = (returnFocus = false) => {
             panel.hidden = true;
             toggle.setAttribute('aria-expanded', 'false');
-            toggle.setAttribute('aria-label', 'Open navigation menu');
+            toggle.setAttribute(
+                'aria-label',
+                <?= json_encode(lang('Website.aria_open_navigation'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?>
+            );
 
             if (returnFocus) {
                 toggle.focus();
