@@ -534,4 +534,61 @@ return [
 
     'footer_copyright_rights' => 'सर्वाधिकार सुरक्षित।',
 
+
+    // --------------------------------------------------
+    // Consultation Request Form
+    // --------------------------------------------------
+
+    'consultation_title' => 'अपना परामर्श बुक करें',
+    'consultation_subtitle' => 'व्यक्तिगत वैदिक ज्योतिष मार्गदर्शन प्राप्त करने के लिए अपनी जानकारी साझा करें।',
+
+    'consultation_personal_details' => 'व्यक्तिगत जानकारी',
+    'consultation_birth_details' => 'जन्म विवरण',
+
+    'consultation_full_name' => 'पूरा नाम',
+    'consultation_mobile' => 'मोबाइल नंबर',
+    'consultation_email' => 'ईमेल पता',
+    'consultation_country_code' => 'देश का कोड',
+
+    'consultation_dob' => 'जन्म तिथि',
+    'consultation_birth_time' => 'जन्म का समय',
+    'consultation_birth_time_unknown' => 'मुझे अपना सही जन्म समय ज्ञात नहीं है',
+    'consultation_birth_place' => 'जन्म स्थान',
+    'consultation_city' => 'शहर',
+    'consultation_state' => 'राज्य',
+    'consultation_country' => 'देश',
+
+    'consultation_preferences' => 'परामर्श संबंधी प्राथमिकताएं',
+    'consultation_type' => 'परामर्श का विषय',
+    'consultation_language' => 'पसंदीदा भाषा',
+    'consultation_message' => 'अतिरिक्त प्रश्न या समस्याएं',
+
+    'consultation_type_placeholder' => 'परामर्श का विषय चुनें',
+    'consultation_type_general' => 'सामान्य मार्गदर्शन',
+    'consultation_type_career' => 'करियर और व्यवसाय',
+    'consultation_type_marriage' => 'विवाह और रिश्ते',
+    'consultation_type_family' => 'पारिवारिक मामले',
+    'consultation_type_education' => 'शिक्षा',
+    'consultation_type_finance' => 'वित्त और संपत्ति',
+    'consultation_type_other' => 'अन्य',
+
+    'consultation_message_placeholder' => 'बताएं कि आप किस विषय पर मार्गदर्शन चाहते हैं...',
+
+    'consultation_privacy_consent' => 'मैं VedicInsight को परामर्श के उद्देश्य से मेरी जानकारी एकत्र करने और उपयोग करने की सहमति देता/देती हूं।',
+    'consultation_privacy_note' => 'आपकी व्यक्तिगत और जन्म संबंधी जानकारी गोपनीय रखी जाएगी।',
+
+    'consultation_submit' => 'परामर्श अनुरोध जमा करें',
+    'consultation_close' => 'परामर्श फॉर्म बंद करें',
+    'consultation_submitting' => 'जमा किया जा रहा है...',
+    'consultation_success' => 'आपका परामर्श अनुरोध सफलतापूर्वक जमा हो गया है।',
+    'consultation_error' => 'कुछ समस्या हुई है। कृपया पुनः प्रयास करें।',
+
+    'consultation_required' => 'यह जानकारी आवश्यक है।',
+    'consultation_invalid_mobile' => 'कृपया सही मोबाइल नंबर दर्ज करें।',
+    'consultation_invalid_email' => 'कृपया सही ईमेल पता दर्ज करें।',
+    'consultation_invalid_dob' => 'कृपया सही जन्म तिथि दर्ज करें।',
+    'consultation_invalid_birth_time' => 'कृपया सही जन्म समय दर्ज करें।',
+    'consultation_consent_required' => 'आगे बढ़ने के लिए कृपया गोपनीयता संबंधी सहमति दें।',
+
+
 ];

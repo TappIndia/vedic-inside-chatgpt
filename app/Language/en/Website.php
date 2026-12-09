@@ -92,6 +92,77 @@ return [
 
     'aria_home_link' => 'VedicInsight Home',
 
+    // --------------------------------------------------
+    // Homepage SEO Metadata
+    // --------------------------------------------------
+
+    'home_page_title' => 'VedicInsight | Vedic Astrology Guidance',
+
+    'home_meta_description' => 'Explore Vedic astrology guidance and insights with VedicInsight.',
+
+    // --------------------------------------------------
+    // Hero Section
+    // --------------------------------------------------
+    'hero_aria_label' => 'VedicInsight introduction',
+    'hero_slide1_eyebrow' => 'Vedic Wisdom · Personal Insight',
+    'hero_slide1_title' => 'Discover the Direction of Your Life',
+    'hero_slide1_description' => 'Explore the timeless wisdom of Vedic astrology and gain deeper insights into your life, your abilities, and the path ahead.',
+    'hero_slide2_eyebrow' => 'Guidance for Your Life Journey',
+    'hero_slide2_title' => 'Clarity for Life’s Important Decisions',
+    'hero_slide2_description' => 'Explore relationships, career, finances, and life direction from a new perspective through the insights of Vedic astrology.',
+    'hero_slide3_eyebrow' => 'Self-Discovery · Deeper Understanding',
+    'hero_slide3_title' => 'Understand the Deeper Aspects of Your Life',
+    'hero_slide3_description' => 'Discover your nature, recurring life patterns, and the deeper influences shaping your personal journey.',
+    'hero_cta_primary' => 'Discover Your Astrological Insights',
+    'hero_cta_secondary' => 'Explore Our Services',
+    'hero_choose_slide' => 'Choose slide',
+    'hero_show_slide' => 'Show slide',
+    'hero_artwork_brand' => 'Vedic Insight',
+    'hero_artwork_caption' => 'Ancient Wisdom. Personal Perspective.',
+    'hero_previous_slide' => 'Previous slide',
+    'hero_next_slide' => 'Next slide',
+
+    // --------------------------------------------------
+    // Trust Indicators
+    // --------------------------------------------------
+
+    'trust_aria_label' => 'VedicInsight trust indicators',
+
+    'trust_vedic_astrology' => 'Vedic Astrology',
+
+    'trust_tradition' => 'Tradition',
+
+    'trust_personalised' => 'Personalised',
+
+    'trust_guidance' => 'Guidance',
+
+    'trust_confidential' => 'Confidential',
+
+    'trust_consultations' => 'Consultations',
+
+    'trust_thoughtful_astrological' => 'Thoughtful Astrological',
+
+    'trust_insights' => 'Insights',
+
+    // --------------------------------------------------
+    // About VedicInsight
+    // --------------------------------------------------
+
+    'about_eyebrow' => 'THE VEDICINSIGHT APPROACH',
+
+    'about_title_first' => 'Ancient Wisdom.',
+
+    'about_title_second' => 'Deeper Understanding.',
+
+    'about_description_1' => 'Vedic astrology offers an ancient framework for exploring life\'s patterns, understanding yourself, and reflecting on the influences that shape your journey.',
+
+    'about_description_2' => 'At VedicInsight, we approach this traditional knowledge through thoughtful interpretation and personalized guidance, making its concepts easier to understand and relate to your own experiences.',
+
+    'about_description_3' => 'Whether you are exploring important life questions or considering a personal decision, our approach encourages deeper reflection and a more meaningful understanding of your path.',
+
+    'about_cta' => 'Discover Our Approach',
+
+    'about_cta_aria_label' => 'Discover the VedicInsight approach',
 
     // --------------------------------------------------
     // Services Section
@@ -426,12 +497,62 @@ return [
 
     'footer_copyright_rights' => 'All rights reserved.',
 
+
     // --------------------------------------------------
-    // Homepage SEO Metadata
+    // Consultation Request Form
     // --------------------------------------------------
 
-    'home_page_title' => 'VedicInsight | Vedic Astrology Guidance',
+    'consultation_title' => 'Book Your Consultation',
+    'consultation_subtitle' => 'Share your details to receive personalised Vedic astrology guidance.',
 
-    'home_meta_description' => 'Explore Vedic astrology guidance and insights with VedicInsight.',
+    'consultation_personal_details' => 'Personal Information',
+    'consultation_birth_details' => 'Birth Details',
 
+    'consultation_full_name' => 'Full Name',
+    'consultation_mobile' => 'Mobile Number',
+    'consultation_email' => 'Email Address',
+    'consultation_country_code' => 'Country Code',
+
+    'consultation_dob' => 'Date of Birth',
+    'consultation_birth_time' => 'Time of Birth',
+    'consultation_birth_time_unknown' => 'I do not know my exact birth time',
+    'consultation_birth_place' => 'Place of Birth',
+    'consultation_city' => 'City',
+    'consultation_state' => 'State',
+    'consultation_country' => 'Country',
+
+    'consultation_preferences' => 'Consultation Preferences',
+    'consultation_type' => 'Area of Consultation',
+    'consultation_language' => 'Preferred Language',
+    'consultation_message' => 'Additional Questions or Concerns',
+
+    'consultation_type_placeholder' => 'Select consultation type',
+    'consultation_type_general' => 'General Guidance',
+    'consultation_type_career' => 'Career and Business',
+    'consultation_type_marriage' => 'Marriage and Relationships',
+    'consultation_type_family' => 'Family Matters',
+    'consultation_type_education' => 'Education',
+    'consultation_type_finance' => 'Finance and Property',
+    'consultation_type_other' => 'Other',
+
+    'consultation_message_placeholder' => 'Tell us what guidance you are looking for...',
+
+    'consultation_privacy_consent' => 'I consent to VedicInsight collecting and using my information for consultation purposes.',
+    'consultation_privacy_note' => 'Your personal and birth information will be treated confidentially.',
+
+    'consultation_submit' => 'Submit Consultation Request',
+    'consultation_close' => 'Close Consultation Form',
+    'consultation_submitting' => 'Submitting...',
+    'consultation_success' => 'Your consultation request has been submitted successfully.',
+    'consultation_error' => 'Something went wrong. Please try again.',
+
+    'consultation_required' => 'This field is required.',
+    'consultation_invalid_mobile' => 'Please enter a valid mobile number.',
+    'consultation_invalid_email' => 'Please enter a valid email address.',
+    'consultation_invalid_dob' => 'Please enter a valid date of birth.',
+    'consultation_invalid_birth_time' => 'Please enter a valid birth time.',
+    'consultation_consent_required' => 'Please accept the privacy consent to continue.',
+
+
+    
 ];

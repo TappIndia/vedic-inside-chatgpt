@@ -1,7 +1,7 @@
 <?php
 
 /**
- * VedicInsight — Hero Slider
+ * VedicInsight â€” Hero Slider
  *
  * Three-slide homepage hero section.
  *
@@ -83,7 +83,7 @@ $heroSlides = [
                                 href="#"
                             >
                                 <?= esc(lang('Website.hero_cta_primary')) ?>
-                                <span aria-hidden="true">↗</span>
+                                <span aria-hidden="true">â†—</span>
                             </a>
 
                             <a
@@ -91,7 +91,7 @@ $heroSlides = [
                                 href="#services"
                             >
                                 <?= esc(lang('Website.hero_cta_secondary')) ?>
-                                <span aria-hidden="true">→</span>
+                                <span aria-hidden="true">â†’</span>
                             </a>
                         </div>
                     </article>
@@ -182,7 +182,7 @@ $heroSlides = [
 
 <style>
 /* =========================================================
-   VEDICINSIGHT — HERO SLIDER
+   VEDICINSIGHT â€” HERO SLIDER
    All styles are scoped to .vi-hero.
    ========================================================= */
 
@@ -699,11 +699,11 @@ $heroSlides = [
     }
 
     .vi-hero__content {
-        order: 1;
+        order: 2;
     }
 
     .vi-hero__visual {
-        order: 2;
+        order: 1;
     }
 
     .vi-hero__eyebrow {
@@ -1044,3 +1044,4 @@ $heroSlides = [
     });
 })();
 </script>
+
