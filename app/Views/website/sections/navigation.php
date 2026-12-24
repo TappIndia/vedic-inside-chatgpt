@@ -1,10 +1,11 @@
+
 <?php
 /**
  * VedicInsight — Main Navigation
  *
  * Independent homepage section.
- * Language switching remains disabled until genuine
- * multilingual routing is implemented.
+ * English and Hindi language switching uses the existing
+ * language-prefixed homepage routes.
  */
 
 $currentLocale = service('request')->getLocale();
@@ -45,14 +46,13 @@ $currentLocale = service('request')->getLocale();
             <a href="#how-it-works" class="vi-navigation__link">
                 <?= esc(lang('Website.nav_how_it_works')) ?>
             </a>
-            <a href="#contact" class="vi-navigation__link">
+            <a href="#vi-final-cta" class="vi-navigation__link">
                 <?= esc(lang('Website.nav_contact')) ?>
             </a>
         </nav>
 
         <!-- Desktop Actions -->
         <div class="vi-navigation__actions">
-
             <label class="vi-navigation__language-label">
                 <span class="vi-navigation__sr-only">
                     <?= esc(lang('Website.language_choose')) ?>
@@ -78,11 +78,37 @@ $currentLocale = service('request')->getLocale();
             <a
                 href="#"
                 class="vi-navigation__cta"
+                data-consultation-open
                 aria-label="<?= esc(lang('Website.cta_book_consultation')) ?>"
             >
                 <?= esc(lang('Website.cta_book_consultation')) ?>
                 <span aria-hidden="true">↗</span>
             </a>
+        </div>
+
+        <!-- Mobile Header Language Selector -->
+        <div class="vi-navigation__mobile-header-language">
+            <label class="vi-navigation__language-label">
+                <span class="vi-navigation__sr-only">
+                    <?= esc(lang('Website.language_choose')) ?>
+                </span>
+
+                <select
+                    class="vi-navigation__language vi-navigation__mobile-language"
+                    aria-label="<?= esc(lang('Website.language_choose')) ?>"
+                    onchange="if (this.value) window.location.href = this.value;"
+                >
+                    <option
+                        value="<?= esc(base_url('en/')) ?>"
+                        <?= $currentLocale === 'en' ? 'selected' : '' ?>
+                    >English</option>
+
+                    <option
+                        value="<?= esc(base_url('hi/')) ?>"
+                        <?= $currentLocale === 'hi' ? 'selected' : '' ?>
+                    >हिन्दी</option>
+                </select>
+            </label>
         </div>
 
         <!-- Mobile Menu Toggle -->
@@ -121,41 +147,23 @@ $currentLocale = service('request')->getLocale();
             <a href="#how-it-works" class="vi-navigation__mobile-link">
                 <?= esc(lang('Website.nav_how_it_works')) ?>
             </a>
-            <a href="#contact" class="vi-navigation__mobile-link">
+            <a href="#vi-final-cta" class="vi-navigation__mobile-link">
                 <?= esc(lang('Website.nav_contact')) ?>
             </a>
         </nav>
 
         <div class="vi-navigation__mobile-actions">
-            <label class="vi-navigation__mobile-language-label">
-                <span><?= esc(lang('Website.language_label')) ?></span>
-
-                <select
-                    class="vi-navigation__language vi-navigation__mobile-language"
-                    disabled
-                    aria-disabled="true"
-                    aria-describedby="vi-language-note"
-                >
-                    <option value="en" <?= $currentLocale === 'en' ? 'selected' : '' ?>>English</option>
-                    <option value="hi" <?= $currentLocale === 'hi' ? 'selected' : '' ?>>हिन्दी</option>
-                    <option value="mr">मराठी</option>
-                    <option value="kn">ಕನ್ನಡ</option>
-                    <option value="ta">தமிழ்</option>
-                    <option value="te">తెలుగు</option>
-                    <option value="ml">മലയാളം</option>
-                </select>
-            </label>
-
-            <a href="#" class="vi-navigation__cta vi-navigation__mobile-cta">
+            <a
+                href="#"
+                class="vi-navigation__cta vi-navigation__mobile-cta"
+                data-consultation-open
+                aria-label="<?= esc(lang('Website.cta_book_consultation')) ?>"
+            >
                 <?= esc(lang('Website.cta_book_consultation')) ?>
                 <span aria-hidden="true">↗</span>
             </a>
         </div>
     </div>
-
-    <span id="vi-language-note" class="vi-navigation__sr-only">
-        <?= esc(lang('Website.language_switching_disabled')) ?>
-    </span>
 </header>
 
 <style>
@@ -348,6 +356,22 @@ $currentLocale = service('request')->getLocale();
         line-height: 1;
     }
 
+    /* Mobile header language selector */
+
+    #vi-navigation .vi-navigation__mobile-header-language {
+        display: none;
+        align-items: center;
+        justify-content: flex-end;
+    }
+
+    #vi-navigation .vi-navigation__mobile-language {
+        width: 92px;
+        max-width: 92px;
+        min-height: 38px;
+        padding-right: 20px;
+        cursor: pointer;
+    }
+
     /* Mobile toggle */
 
     #vi-navigation .vi-navigation__toggle {
@@ -423,21 +447,6 @@ $currentLocale = service('request')->getLocale();
         padding-top: 20px;
     }
 
-    #vi-navigation .vi-navigation__mobile-language-label {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 15px;
-        color: var(--vi-nav-muted);
-        font-family: "Inter", sans-serif;
-        font-size: 12px;
-    }
-
-    #vi-navigation .vi-navigation__mobile-language {
-        width: 145px;
-        max-width: 60%;
-    }
-
     #vi-navigation .vi-navigation__mobile-cta {
         width: 100%;
         min-height: 46px;
@@ -468,13 +477,20 @@ $currentLocale = service('request')->getLocale();
 
     @media (max-width: 1100px) {
         #vi-navigation .vi-navigation__container {
-            grid-template-columns: 1fr auto;
-            gap: 20px;
+            grid-template-columns: minmax(0, 1fr) auto auto;
+            gap: 10px;
         }
 
-        #vi-navigation .vi-navigation__desktop,
+        #vi-navigation .vi-navigation__desktop {
+            display: none;
+        }
+
         #vi-navigation .vi-navigation__actions {
             display: none;
+        }
+
+        #vi-navigation .vi-navigation__mobile-header-language {
+            display: flex;
         }
 
         #vi-navigation .vi-navigation__toggle {
@@ -492,8 +508,12 @@ $currentLocale = service('request')->getLocale();
             min-height: 74px;
         }
 
+        #vi-navigation .vi-navigation__brand {
+            min-width: 0;
+        }
+
         #vi-navigation .vi-navigation__brand-name {
-            font-size: 28px;
+            font-size: 26px;
         }
 
         #vi-navigation .vi-navigation__brand-tagline {
@@ -507,12 +527,12 @@ $currentLocale = service('request')->getLocale();
     }
 
     /* Hindi typography uses the font already loaded by the shared layout. */
+
     html[lang="hi"] #vi-navigation .vi-navigation__brand-tagline,
     html[lang="hi"] #vi-navigation .vi-navigation__link,
     html[lang="hi"] #vi-navigation .vi-navigation__language,
     html[lang="hi"] #vi-navigation .vi-navigation__cta,
-    html[lang="hi"] #vi-navigation .vi-navigation__mobile-link,
-    html[lang="hi"] #vi-navigation .vi-navigation__mobile-language-label {
+    html[lang="hi"] #vi-navigation .vi-navigation__mobile-link {
         font-family: "Noto Sans Devanagari", "Inter", sans-serif;
         letter-spacing: normal;
     }
