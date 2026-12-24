@@ -1,6 +1,6 @@
-<?php
+﻿<?php
 /**
- * VedicInsight — Final Call To Action
+ * VedicInsight â€” Final Call To Action
  *
  * Homepage Section 12 of 13
  * Independent section view.
@@ -98,7 +98,7 @@
 
                 </a>
 
-                <a href="#contact"
+                <a href="#contact" data-consultation-open
                    class="vi-final-cta__button vi-final-cta__button--secondary">
 
                     <span>
@@ -143,7 +143,7 @@
 
 <style>
 /* ==========================================
-   VEDICINSIGHT — FINAL CTA
+   VEDICINSIGHT â€” FINAL CTA
 ========================================== */
 
 #vi-final-cta {
