@@ -8,9 +8,20 @@
  * No external JavaScript dependencies.
  */
 
+$servicesLocale = service('request')->getUri()->getSegment(1);
+
+if (! in_array($servicesLocale, ['en', 'hi'], true)) {
+    $servicesLocale = 'en';
+}
+
+$servicesAnalyticsEndpoint = site_url(
+    $servicesLocale . '/analytics/event'
+);
+
 $services = [
 
     [
+        'service_id' => 'birth_chart',
         'name' => lang('Website.services_birth_chart_title'),
         'description' => lang('Website.services_birth_chart_description'),
         'style' => 'birth',
@@ -18,6 +29,7 @@ $services = [
     ],
 
     [
+        'service_id' => 'kundli_matching',
         'name' => lang('Website.services_kundli_matching_title'),
         'description' => lang('Website.services_kundli_matching_description'),
         'style' => 'matching',
@@ -25,6 +37,7 @@ $services = [
     ],
 
     [
+        'service_id' => 'career_business',
         'name' => lang('Website.services_career_business_title'),
         'description' => lang('Website.services_career_business_description'),
         'style' => 'career',
@@ -32,6 +45,7 @@ $services = [
     ],
 
     [
+        'service_id' => 'relationship',
         'name' => lang('Website.services_relationship_title'),
         'description' => lang('Website.services_relationship_description'),
         'style' => 'relationship',
@@ -39,6 +53,7 @@ $services = [
     ],
 
     [
+        'service_id' => 'financial_astrology',
         'name' => lang('Website.services_financial_title'),
         'description' => lang('Website.services_financial_description'),
         'style' => 'finance',
@@ -46,6 +61,7 @@ $services = [
     ],
 
     [
+        'service_id' => 'horoscope',
         'name' => lang('Website.services_horoscope_title'),
         'description' => lang('Website.services_horoscope_description'),
         'style' => 'horoscope',
@@ -53,6 +69,7 @@ $services = [
     ],
 
     [
+        'service_id' => 'partner_insights',
         'name' => lang('Website.services_partner_insights_title'),
         'description' => lang('Website.services_partner_insights_description'),
         'style' => 'partner',
@@ -60,6 +77,7 @@ $services = [
     ],
 
     [
+        'service_id' => 'rival_insights',
         'name' => lang('Website.services_rival_insights_title'),
         'description' => lang('Website.services_rival_insights_description'),
         'style' => 'rival',
@@ -67,6 +85,7 @@ $services = [
     ],
 
     [
+        'service_id' => 'shatru_shanti',
         'name' => lang('Website.services_shatru_shanti_title'),
         'description' => lang('Website.services_shatru_shanti_description'),
         'style' => 'raksha',
@@ -81,6 +100,7 @@ $services = [
     id="services"
     class="vi-services relative isolate overflow-hidden"
     aria-labelledby="vi-services-title"
+    data-analytics-endpoint="<?= esc($servicesAnalyticsEndpoint, 'attr') ?>"
 >
 
     <!-- Decorative section background -->
@@ -158,8 +178,10 @@ $services = [
                         </p>
 
                         <a
-                            href="#"
+                            href="#vi-consultation-modal"
                             class="vi-services__cta"
+                            data-consultation-open
+                            data-service-id="<?= esc($service['service_id'], 'attr') ?>"
                             aria-label="<?= esc(lang('Website.services_cta_aria', [$service['name']])) ?>"
                         >
                             <span><?= esc(lang('Website.services_cta')) ?></span>
@@ -780,3 +802,88 @@ $services = [
 }
 
 </style>
+
+
+<script>
+(() => {
+    'use strict';
+
+    const section = document.getElementById('services');
+
+    if (
+        !section ||
+        section.dataset.analyticsInitialized === 'true'
+    ) {
+        return;
+    }
+
+    section.dataset.analyticsInitialized = 'true';
+
+    const endpoint = section.dataset.analyticsEndpoint;
+
+    const getCsrfInput = () => {
+        return document.querySelector(
+            '#vi-consultation-form input[type="hidden"][name^="csrf_"]'
+        );
+    };
+
+    document.addEventListener('click', async (event) => {
+        if (!(event.target instanceof Element)) {
+            return;
+        }
+
+        const button = event.target.closest(
+            '#services [data-consultation-open][data-service-id]'
+        );
+
+        if (!button) {
+            return;
+        }
+
+        const serviceId = button.dataset.serviceId;
+        const csrfInput = getCsrfInput();
+
+        if (!endpoint || !serviceId || !csrfInput) {
+            return;
+        }
+
+        const payload = new FormData();
+
+        payload.append('service_id', serviceId);
+        payload.append('language', window.location.pathname.split('/')[1] || 'en');
+        payload.append('page', window.location.pathname);
+        payload.append('button', 'explore_service');
+        payload.append(csrfInput.name, csrfInput.value);
+
+        try {
+            const response = await fetch(endpoint, {
+                method: 'POST',
+                body: payload,
+                headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                credentials: 'same-origin'
+            });
+
+            const result = await response.json();
+
+            if (result.csrfHash) {
+                csrfInput.value = result.csrfHash;
+            }
+
+            if (!response.ok || result.status !== 'success') {
+                console.warn(
+                    'Service click analytics could not be recorded.'
+                );
+            }
+
+        } catch (error) {
+            // Analytics failure must never prevent the consultation popup.
+            console.warn('Service click tracking failed:', error);
+        }
+
+    }, true);
+
+})();
+</script>

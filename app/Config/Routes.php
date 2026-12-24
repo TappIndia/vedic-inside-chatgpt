@@ -20,4 +20,18 @@ $routes->group('{locale}', static function ($routes) {
     // Homepage
     $routes->get('/', 'Website\Home::index');
 
+    // Visitor analytics event tracking
+    $routes->post(
+        'analytics/event',
+        'Website\Home::recordEvent',
+        ['filter' => 'csrf']
+    );
+
+    // Consultation request submission
+    $routes->post(
+        'consultation',
+        'Website\Consultation::store',
+        ['filter' => 'csrf']
+    );
+
 });
