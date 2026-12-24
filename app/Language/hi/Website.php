@@ -591,4 +591,176 @@ return [
     'consultation_consent_required' => 'आगे बढ़ने के लिए कृपया गोपनीयता संबंधी सहमति दें।',
 
 
+
+    // --------------------------------------------------
+    // Consultation catalogue and WhatsApp submission
+    // --------------------------------------------------
+
+    'consultation_area_village' => 'क्षेत्र / गाँव',
+
+    'consultation_rashi' => 'आपकी राशि (चंद्र राशि)',
+
+    'consultation_rashi_placeholder' => 'अपनी राशि चुनें',
+
+    'consultation_rashi_aries' => 'मेष (Aries)',
+
+    'consultation_rashi_taurus' => 'वृषभ (Taurus)',
+
+    'consultation_rashi_gemini' => 'मिथुन (Gemini)',
+
+    'consultation_rashi_cancer' => 'कर्क (Cancer)',
+
+    'consultation_rashi_leo' => 'सिंह (Leo)',
+
+    'consultation_rashi_virgo' => 'कन्या (Virgo)',
+
+    'consultation_rashi_libra' => 'तुला (Libra)',
+
+    'consultation_rashi_scorpio' => 'वृश्चिक (Scorpio)',
+
+    'consultation_rashi_sagittarius' => 'धनु (Sagittarius)',
+
+    'consultation_rashi_capricorn' => 'मकर (Capricorn)',
+
+    'consultation_rashi_aquarius' => 'कुंभ (Aquarius)',
+
+    'consultation_rashi_pisces' => 'मीन (Pisces)',
+
+    'consultation_service_label' => 'अपनी सेवा चुनें',
+
+    'consultation_service_placeholder' => 'सेवा चुनें — श्रेणी और कीमत दिखाई गई है',
+
+    'consultation_group_free' => 'निःशुल्क सेवाएँ',
+
+    'consultation_group_popular' => 'लोकप्रिय ज्योतिषीय सेवाएँ',
+
+    'consultation_group_quick' => 'त्वरित ज्योतिषीय जानकारी',
+
+    'consultation_group_specialised' => 'विशेष ज्योतिषीय सेवाएँ',
+
+    'consultation_group_personal' => 'व्यक्तिगत परामर्श',
+
+    'consultation_group_reports' => 'रिपोर्ट और डिजिटल उत्पाद',
+
+    'consultation_service_free_enquiry' => 'निःशुल्क ज्योतिषीय पूछताछ',
+
+    'consultation_service_horoscope_snapshot' => 'सामान्य राशिफल संक्षिप्त जानकारी',
+
+    'consultation_service_annual_rashi' => 'निःशुल्क वार्षिक मूल राशि राशिफल रिपोर्ट',
+
+    'consultation_service_recommendation' => 'उपयुक्त सेवा चुनने में मार्गदर्शन',
+
+    'consultation_service_birth_chart_analysis' => 'जन्म कुंडली विश्लेषण',
+
+    'consultation_service_kundli_matching_199' => 'कुंडली मिलान',
+
+    'consultation_service_career_business_guidance' => 'करियर और व्यवसाय मार्गदर्शन',
+
+    'consultation_service_marriage_relationship_guidance' => 'विवाह और संबंध मार्गदर्शन',
+
+    'consultation_service_financial_astrology_199' => 'वित्तीय ज्योतिष',
+
+    'consultation_service_horoscope_predictions' => 'राशिफल और भविष्यवाणियाँ',
+
+    'consultation_service_partner_secret_insights' => 'जीवनसाथी के गुप्त पहलुओं की जानकारी',
+
+    'consultation_service_rival_opposition_insights' => 'प्रतिद्वंद्वी और विरोधियों संबंधी जानकारी',
+
+    'consultation_service_shatru_shanti_raksha' => 'शत्रु शांति और रक्षा मार्गदर्शन',
+
+    'consultation_service_one_question' => 'एक विशेष प्रश्न',
+
+    'consultation_service_career_insight' => 'करियर संबंधी प्रारंभिक जानकारी',
+
+    'consultation_service_business_insight' => 'व्यवसाय संबंधी प्रारंभिक जानकारी',
+
+    'consultation_service_marriage_insight' => 'विवाह संबंधी प्रारंभिक जानकारी',
+
+    'consultation_service_love_insight' => 'प्रेम और संबंध संबंधी जानकारी',
+
+    'consultation_service_education_insight' => 'शिक्षा संबंधी प्रारंभिक जानकारी',
+
+    'consultation_service_finance_insight' => 'वित्त संबंधी प्रारंभिक जानकारी',
+
+    'consultation_service_family_insight' => 'परिवार और घरेलू जीवन संबंधी जानकारी',
+
+    'consultation_service_prashna_basic' => 'प्रारंभिक प्रश्न कुंडली',
+
+    'consultation_service_muhurta_basic' => 'प्रारंभिक मुहूर्त चयन',
+
+    'consultation_service_gemstone_basic' => 'प्रारंभिक रत्न मार्गदर्शन',
+
+    'consultation_service_career_job' => 'करियर और नौकरी ज्योतिष',
+
+    'consultation_service_business' => 'व्यवसाय ज्योतिष',
+
+    'consultation_service_marriage' => 'विवाह ज्योतिष',
+
+    'consultation_service_love_relationship' => 'प्रेम और संबंध ज्योतिष',
+
+    'consultation_service_kundali_matching' => 'कुंडली मिलान',
+
+    'consultation_service_manglik' => 'मांगलिक दोष विश्लेषण',
+
+    'consultation_service_foreign' => 'विदेश में बसने संबंधी ज्योतिष',
+
+    'consultation_service_education' => 'शिक्षा और उच्च अध्ययन',
+
+    'consultation_service_wealth_finance' => 'धन और वित्त ज्योतिष',
+
+    'consultation_service_property_asset' => 'संपत्ति और परिसंपत्ति ज्योतिष',
+
+    'consultation_service_dasha' => 'दशा और अंतर्दशा विश्लेषण',
+
+    'consultation_service_sade_sati' => 'साढ़ेसाती विश्लेषण',
+
+    'consultation_service_rahu_ketu' => 'राहु और केतु विश्लेषण',
+
+    'consultation_service_saturn_jupiter' => 'शनि और गुरु गोचर विश्लेषण',
+
+    'consultation_service_annual_horoscope' => 'वार्षिक राशिफल विश्लेषण',
+
+    'consultation_service_childbirth' => 'संतान संबंधी ज्योतिष',
+
+    'consultation_service_family' => 'परिवार और घरेलू जीवन',
+
+    'consultation_service_prashna' => 'प्रश्न कुंडली',
+
+    'consultation_service_muhurta' => 'मुहूर्त चयन',
+
+    'consultation_service_gemstone' => 'रत्न ज्योतिष मार्गदर्शन',
+
+    'consultation_service_basic_kundali' => 'प्रारंभिक कुंडली अध्ययन',
+
+    'consultation_service_detailed_kundali' => 'विस्तृत कुंडली विश्लेषण',
+
+    'consultation_service_complete_life' => 'संपूर्ण जीवन विश्लेषण',
+
+    'consultation_service_premium_guidance' => 'प्रीमियम व्यक्तिगत मार्गदर्शन',
+
+    'consultation_service_basic_kundali_pdf' => 'प्रारंभिक कुंडली PDF रिपोर्ट',
+
+    'consultation_service_marriage_report' => 'विवाह अनुकूलता रिपोर्ट',
+
+    'consultation_service_career_report' => 'करियर ज्योतिष रिपोर्ट',
+
+    'consultation_service_dasha_report' => 'दशा विश्लेषण रिपोर्ट',
+
+    'consultation_service_birth_chart_report' => 'विस्तृत जन्म कुंडली रिपोर्ट',
+
+    'consultation_service_annual_report' => 'वार्षिक राशिफल रिपोर्ट',
+
+    'consultation_save' => 'जानकारी सुरक्षित करें',
+
+    'consultation_save_whatsapp' => 'सुरक्षित करें और WhatsApp पर भेजें',
+
+    'consultation_whatsapp_note' => 'आपकी पूछताछ की जानकारी पहले से भरे संदेश के साथ WhatsApp खुलेगा। कृपया समीक्षा करके WhatsApp में भेजें।',
+
+    'consultation_whatsapp_open_error' => 'आपकी जानकारी सुरक्षित हो गई है, लेकिन WhatsApp नहीं खुल सका। कृपया हमसे सीधे संपर्क करें।',
+
+    'consultation_whatsapp_destination' => 'VedicInsight WhatsApp',
+
+    'consultation_submission_saved' => 'आपकी पूछताछ सफलतापूर्वक सुरक्षित कर ली गई है।',
+
+
 ];

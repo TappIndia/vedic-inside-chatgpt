@@ -22,42 +22,13 @@ return [
 
     'site_tagline' => 'Discover • Understand • Transform',
 
-
     // --------------------------------------------------
-    // Main Navigation
-    // --------------------------------------------------
-
-    'nav_home' => 'Home',
-
-    'nav_about' => 'About Us',
-
-    'nav_services' => 'Services',
-
-    'nav_pricing' => 'Pricing',
-
-    'nav_how_it_works' => 'How It Works',
-
-    'nav_contact' => 'Contact',
-
-    'nav_main_label' => 'Main navigation',
-
-    'nav_mobile_label' => 'Mobile navigation',
-
-
-    // --------------------------------------------------
-    // Language Selector
+    // Homepage SEO Metadata
     // --------------------------------------------------
 
-    'language_label' => 'Language',
+    'home_page_title' => 'VedicInsight | Vedic Astrology Guidance',
 
-    'language_choose' => 'Choose language',
-
-    'language_change' => 'Change language',
-
-    'language_current' => 'Current language',
-
-    'language_unavailable' => 'This language is not available yet.',
-
+    'home_meta_description' => 'Explore Vedic astrology guidance and insights with VedicInsight.',
 
     // --------------------------------------------------
     // Common Website Actions
@@ -81,6 +52,49 @@ return [
 
     'cta_continue' => 'Continue',
 
+    // --------------------------------------------------
+    // Announcement Bar
+    // --------------------------------------------------
+
+    'announcement_message' => 'Discover the wisdom of Vedic Astrology',
+
+    'announcement_link_text' => 'Learn more',
+
+    'announcement_aria_label' => 'Website announcement',
+
+    // --------------------------------------------------
+    // Main Navigation
+    // --------------------------------------------------
+
+    'nav_home' => 'Home',
+
+    'nav_about' => 'About Us',
+
+    'nav_services' => 'Services',
+
+    'nav_pricing' => 'Pricing',
+
+    'nav_how_it_works' => 'How It Works',
+
+    'nav_contact' => 'Contact',
+
+    'nav_main_label' => 'Main navigation',
+
+    'nav_mobile_label' => 'Mobile navigation',
+
+    // --------------------------------------------------
+    // Language Selector
+    // --------------------------------------------------
+
+    'language_label' => 'Language',
+
+    'language_choose' => 'Choose language',
+
+    'language_change' => 'Change language',
+
+    'language_current' => 'Current language',
+
+    'language_unavailable' => 'This language is not available yet.',    
 
     // --------------------------------------------------
     // Navigation Accessibility
@@ -92,13 +106,7 @@ return [
 
     'aria_home_link' => 'VedicInsight Home',
 
-    // --------------------------------------------------
-    // Homepage SEO Metadata
-    // --------------------------------------------------
-
-    'home_page_title' => 'VedicInsight | Vedic Astrology Guidance',
-
-    'home_meta_description' => 'Explore Vedic astrology guidance and insights with VedicInsight.',
+    
 
     // --------------------------------------------------
     // Hero Section
@@ -226,7 +234,6 @@ return [
 
     'services_cta_aria' => 'Explore {0}',
 
-
     // --------------------------------------------------
     // Pricing Section
     // --------------------------------------------------
@@ -266,7 +273,6 @@ return [
 
     // Pricing Footer
     'pricing_footer_note' => 'Transparent pricing. Thoughtful guidance. Ancient wisdom.',
-
     
     // --------------------------------------------------
     // Why Choose VedicInsight Section
@@ -310,7 +316,6 @@ return [
     'why_footer_thoughtful_understanding' => 'Thoughtful Understanding',
 
     'why_footer_personal_guidance' => 'Personal Guidance',
-
 
     // --------------------------------------------------
     // How It Works Section
@@ -400,7 +405,7 @@ return [
 
     'testimonials_pause_aria' => 'Pause automatic carousel scrolling',
 
-        // --------------------------------------------------
+    // --------------------------------------------------
     // FAQ Section
     // --------------------------------------------------
 
@@ -555,4 +560,99 @@ return [
 
 
     
+
+
+    // --------------------------------------------------
+    // Consultation catalogue and WhatsApp submission
+    // --------------------------------------------------
+
+    'consultation_area_village' => 'Area / Village',
+    'consultation_rashi' => 'Your Rashi (Moon Sign)',
+    'consultation_rashi_placeholder' => 'Select your Rashi',
+    'consultation_rashi_aries' => 'Mesha (Aries)',
+    'consultation_rashi_taurus' => 'Vrishabha (Taurus)',
+    'consultation_rashi_gemini' => 'Mithuna (Gemini)',
+    'consultation_rashi_cancer' => 'Karka (Cancer)',
+    'consultation_rashi_leo' => 'Simha (Leo)',
+    'consultation_rashi_virgo' => 'Kanya (Virgo)',
+    'consultation_rashi_libra' => 'Tula (Libra)',
+    'consultation_rashi_scorpio' => 'Vrishchika (Scorpio)',
+    'consultation_rashi_sagittarius' => 'Dhanu (Sagittarius)',
+    'consultation_rashi_capricorn' => 'Makara (Capricorn)',
+    'consultation_rashi_aquarius' => 'Kumbha (Aquarius)',
+    'consultation_rashi_pisces' => 'Meena (Pisces)',
+
+    'consultation_service_label' => 'Select Your Service',
+    'consultation_service_placeholder' => 'Choose a service — category and price are shown',
+    'consultation_group_free' => 'FREE SERVICES',
+    'consultation_group_popular' => 'POPULAR ASTROLOGY SERVICES',
+    'consultation_group_quick' => 'QUICK ASTROLOGY INSIGHTS',
+    'consultation_group_specialised' => 'SPECIALISED ASTROLOGY',
+    'consultation_group_personal' => 'PERSONAL CONSULTATIONS',
+    'consultation_group_reports' => 'REPORTS & DIGITAL PRODUCTS',
+
+    'consultation_service_free_enquiry' => 'Free Astrology Enquiry',
+    'consultation_service_horoscope_snapshot' => 'General Horoscope Snapshot',
+    'consultation_service_annual_rashi' => 'Free Annual Basic Rashi Horoscope Report',
+    'consultation_service_recommendation' => 'Service Selection Guidance',
+    'consultation_service_birth_chart_analysis' => 'Birth Chart Analysis',
+    'consultation_service_kundli_matching_199' => 'Kundli Matching',
+    'consultation_service_career_business_guidance' => 'Career & Business Guidance',
+    'consultation_service_marriage_relationship_guidance' => 'Marriage & Relationship Guidance',
+    'consultation_service_financial_astrology_199' => 'Financial Astrology',
+    'consultation_service_horoscope_predictions' => 'Horoscope & Predictions',
+    'consultation_service_partner_secret_insights' => 'Partner Secret Insights',
+    'consultation_service_rival_opposition_insights' => 'Rival & Opposition Insights',
+    'consultation_service_shatru_shanti_raksha' => 'Shatru Shanti & Raksha Guidance',
+    'consultation_service_one_question' => 'One Specific Question',
+    'consultation_service_career_insight' => 'Basic Career Insight',
+    'consultation_service_business_insight' => 'Basic Business Insight',
+    'consultation_service_marriage_insight' => 'Basic Marriage Insight',
+    'consultation_service_love_insight' => 'Love & Relationship Insight',
+    'consultation_service_education_insight' => 'Basic Education Insight',
+    'consultation_service_finance_insight' => 'Basic Finance Insight',
+    'consultation_service_family_insight' => 'Family & Domestic Life Insight',
+    'consultation_service_prashna_basic' => 'Basic Prashna Kundali',
+    'consultation_service_muhurta_basic' => 'Basic Muhurta Selection',
+    'consultation_service_gemstone_basic' => 'Basic Gemstone Guidance',
+
+    'consultation_service_career_job' => 'Career & Job Astrology',
+    'consultation_service_business' => 'Business Astrology',
+    'consultation_service_marriage' => 'Marriage Astrology',
+    'consultation_service_love_relationship' => 'Love & Relationship Astrology',
+    'consultation_service_kundali_matching' => 'Kundali Matching',
+    'consultation_service_manglik' => 'Manglik Dosha Analysis',
+    'consultation_service_foreign' => 'Foreign Settlement Astrology',
+    'consultation_service_education' => 'Education & Higher Studies',
+    'consultation_service_wealth_finance' => 'Wealth & Finance Astrology',
+    'consultation_service_property_asset' => 'Property & Asset Astrology',
+    'consultation_service_dasha' => 'Dasha & Antardasha Analysis',
+    'consultation_service_sade_sati' => 'Sade Sati Analysis',
+    'consultation_service_rahu_ketu' => 'Rahu & Ketu Analysis',
+    'consultation_service_saturn_jupiter' => 'Saturn & Jupiter Transit Analysis',
+    'consultation_service_annual_horoscope' => 'Annual Horoscope Analysis',
+    'consultation_service_childbirth' => 'Childbirth-related Astrology',
+    'consultation_service_family' => 'Family & Domestic Life',
+    'consultation_service_prashna' => 'Prashna Kundali',
+    'consultation_service_muhurta' => 'Muhurta Selection',
+    'consultation_service_gemstone' => 'Gemstone Astrology Guidance',
+
+    'consultation_service_basic_kundali' => 'Basic Kundali Reading',
+    'consultation_service_detailed_kundali' => 'Detailed Kundali Analysis',
+    'consultation_service_complete_life' => 'Complete Life Analysis',
+    'consultation_service_premium_guidance' => 'Premium Personal Guidance',
+    'consultation_service_basic_kundali_pdf' => 'Basic Kundali PDF Report',
+    'consultation_service_marriage_report' => 'Marriage Compatibility Report',
+    'consultation_service_career_report' => 'Career Astrology Report',
+    'consultation_service_dasha_report' => 'Dasha Analysis Report',
+    'consultation_service_birth_chart_report' => 'Detailed Birth Chart Report',
+    'consultation_service_annual_report' => 'Annual Horoscope Report',
+
+    'consultation_save' => 'Save Details',
+    'consultation_save_whatsapp' => 'Save and Send to WhatsApp',
+    'consultation_whatsapp_note' => 'WhatsApp will open with your enquiry details pre-filled. Please review and press Send in WhatsApp.',
+    'consultation_whatsapp_open_error' => 'Your details were saved, but WhatsApp could not be opened. Please contact us directly.',
+    'consultation_whatsapp_destination' => 'VedicInsight WhatsApp',
+    'consultation_submission_saved' => 'Your enquiry has been saved successfully.',
+
 ];
