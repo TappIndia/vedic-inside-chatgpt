@@ -30,45 +30,107 @@ class Home extends BaseController
         return view('website/pages/home', $data);
     }
 
-
     /**
-     * Record a visitor's interaction with an astrology service.
+     * Record visitor interactions with Services and Pricing CTAs.
      */
     public function recordEvent()
     {
-        $allowedServices = [
-            'birth_chart',
-            'kundli_matching',
-            'career_business',
-            'relationship',
-            'financial_astrology',
-            'horoscope',
-            'partner_insights',
-            'rival_insights',
-            'shatru_shanti',
-        ];
-
         $serviceId = $this->request->getPost('service_id');
+        $planId = $this->request->getPost('plan_id');
 
-        if (
-            ! is_string($serviceId)
-            || ! in_array($serviceId, $allowedServices, true)
-        ) {
-            return $this->response
-                ->setStatusCode(422)
-                ->setJSON([
+        /*
+         * Existing Services analytics.
+         */
+        if (is_string($serviceId) && $serviceId !== '') {
+            $allowedServices = [
+                'birth_chart',
+                'kundli_matching',
+                'career_business',
+                'relationship',
+                'financial_astrology',
+                'horoscope',
+                'partner_insights',
+                'rival_insights',
+                'shatru_shanti',
+            ];
+
+            if (! in_array($serviceId, $allowedServices, true)) {
+                return $this->response->setStatusCode(422)->setJSON([
                     'status' => 'error',
                     'message' => 'Invalid service selection.',
                 ]);
+            }
+
+            $eventType = 'service_consultation_click';
+
+            $eventData = [
+                'service_id' => $serviceId,
+                'language' => $this->request->getPost('language'),
+                'page' => $this->request->getPost('page'),
+                'button' => 'explore_service',
+            ];
         }
 
-        $visitorId = $this->request->getCookie(
-            self::VISITOR_COOKIE
-        );
+        /*
+         * New Pricing analytics.
+         */
+        elseif (is_string($planId) && $planId !== '') {
+            $allowedPlans = [
+                'kundali_essentials' => [
+                    'price' => '499',
+                    'button_id' => 'pricing_plan_1_cta',
+                ],
+                'complete_life_analysis' => [
+                    'price' => '999',
+                    'button_id' => 'pricing_plan_2_cta',
+                ],
+                'premium_personal_guidance' => [
+                    'price' => '1499',
+                    'button_id' => 'pricing_plan_3_cta',
+                ],
+            ];
 
-        $sessionId = $this->request->getCookie(
-            self::SESSION_COOKIE
-        );
+            $planPrice = $this->request->getPost('plan_price');
+            $buttonId = $this->request->getPost('button_id');
+
+            if (
+                ! isset($allowedPlans[$planId])
+                || ! is_string($planPrice)
+                || $planPrice !== $allowedPlans[$planId]['price']
+                || ! is_string($buttonId)
+                || $buttonId !== $allowedPlans[$planId]['button_id']
+            ) {
+                return $this->response->setStatusCode(422)->setJSON([
+                    'status' => 'error',
+                    'message' => 'Invalid pricing selection.',
+                ]);
+            }
+
+            $eventType = 'pricing_plan_consultation_click';
+
+            $eventData = [
+                'event_group' => 'pricing',
+                'plan_id' => $planId,
+                'plan_price' => $planPrice,
+                'button_id' => $buttonId,
+                'button' => 'choose_pricing_plan',
+                'language' => $this->request->getPost('language'),
+                'page' => $this->request->getPost('page'),
+            ];
+        }
+
+        else {
+            return $this->response->setStatusCode(422)->setJSON([
+                'status' => 'error',
+                'message' => 'Invalid analytics event.',
+            ]);
+        }
+
+        /*
+         * Validate visitor and session identifiers.
+         */
+        $visitorId = $this->request->getCookie(self::VISITOR_COOKIE);
+        $sessionId = $this->request->getCookie(self::SESSION_COOKIE);
 
         if (
             ! is_string($visitorId)
@@ -76,14 +138,15 @@ class Home extends BaseController
             || ! is_string($sessionId)
             || ! preg_match('/^[a-f0-9]{32}$/i', $sessionId)
         ) {
-            return $this->response
-                ->setStatusCode(400)
-                ->setJSON([
-                    'status' => 'error',
-                    'message' => 'Visitor session is unavailable.',
-                ]);
+            return $this->response->setStatusCode(400)->setJSON([
+                'status' => 'error',
+                'message' => 'Visitor session is unavailable.',
+            ]);
         }
 
+        /*
+         * Validate language and homepage path.
+         */
         $language = $this->request->getUri()->getSegment(1);
 
         if (! in_array($language, ['en', 'hi'], true)) {
@@ -99,42 +162,39 @@ class Home extends BaseController
             $page = '/' . $language . '/';
         }
 
+        $eventData['language'] = $language;
+        $eventData['page'] = $page;
+
+        /*
+         * Record analytics event.
+         */
         try {
             $analytics = new VisitorAnalytics();
 
             $analytics->recordEvent(
                 $visitorId,
                 $sessionId,
-                'service_consultation_click',
-                [
-                    'service_id' => $serviceId,
-                    'language' => $language,
-                    'page' => $page,
-                    'button' => 'explore_service',
-                ]
+                $eventType,
+                $eventData
             );
 
             return $this->response->setJSON([
                 'status' => 'success',
                 'csrfHash' => csrf_hash(),
             ]);
-
         } catch (Throwable $exception) {
             log_message(
                 'error',
-                'Service click analytics error: '
+                'Website interaction analytics error: '
                 . $exception->getMessage()
             );
 
-            return $this->response
-                ->setStatusCode(500)
-                ->setJSON([
-                    'status' => 'error',
-                    'message' => 'Unable to record analytics event.',
-                ]);
+            return $this->response->setStatusCode(500)->setJSON([
+                'status' => 'error',
+                'message' => 'Unable to record analytics event.',
+            ]);
         }
     }
-
 
     /**
      * Identify visitor and collect technical analytics.
@@ -235,11 +295,17 @@ class Home extends BaseController
                 );
             }
 
-            if (! is_string($firstVisitAt) || trim($firstVisitAt) === '') {
+            if (
+                ! is_string($firstVisitAt)
+                || trim($firstVisitAt) === ''
+            ) {
                 $firstVisitAt = $now;
             }
 
-            if (! is_string($sessionStartedAt) || trim($sessionStartedAt) === '') {
+            if (
+                ! is_string($sessionStartedAt)
+                || trim($sessionStartedAt) === ''
+            ) {
                 $sessionStartedAt = $now;
             }
 
@@ -295,6 +361,7 @@ class Home extends BaseController
                         '.',
                         $matches[1]
                     );
+
                     break;
                 }
             }

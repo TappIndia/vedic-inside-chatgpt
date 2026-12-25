@@ -11,15 +11,27 @@
  * IMPORTANT:
  * Package inclusions are pending business approval.
  * Do not publish invented package benefits.
- *
- * CTA destinations are temporary placeholders.
  */
+
+// Pricing analytics endpoint.
+$pricingLocale = service('request')->getUri()->getSegment(1);
+
+if (! in_array($pricingLocale, ['en', 'hi'], true)) {
+    $pricingLocale = 'en';
+}
+
+$pricingAnalyticsEndpoint = site_url(
+    $pricingLocale . '/analytics/event'
+);
 
 // Editable package configuration.
 $pricingPlans = [
     [
         'name' => lang('Website.pricing_plan_1_name'),
         'price' => '499',
+        'plan_id' => 'kundali_essentials',
+        'analytics_price' => '499',
+        'button_id' => 'pricing_plan_1_cta',
         'position' => lang('Website.pricing_plan_1_position'),
         'featured' => false,
         'icon' => 'lotus',
@@ -28,6 +40,9 @@ $pricingPlans = [
     [
         'name' => lang('Website.pricing_plan_2_name'),
         'price' => '999',
+        'plan_id' => 'complete_life_analysis',
+        'analytics_price' => '999',
+        'button_id' => 'pricing_plan_2_cta',
         'position' => lang('Website.pricing_plan_2_position'),
         'featured' => true,
         'icon' => 'mandala',
@@ -36,6 +51,9 @@ $pricingPlans = [
     [
         'name' => lang('Website.pricing_plan_3_name'),
         'price' => '1,499',
+        'plan_id' => 'premium_personal_guidance',
+        'analytics_price' => '1499',
+        'button_id' => 'pricing_plan_3_cta',
         'position' => lang('Website.pricing_plan_3_position'),
         'featured' => false,
         'icon' => 'crown',
@@ -45,7 +63,12 @@ $pricingPlans = [
 
 ?>
 
-<section id="pricing" class="vi-pricing" aria-labelledby="vi-pricing-title">
+<section
+    id="pricing"
+    class="vi-pricing"
+    aria-labelledby="vi-pricing-title"
+    data-analytics-endpoint="<?= esc($pricingAnalyticsEndpoint, 'attr') ?>"
+>
 
     <div class="vi-pricing__ornament vi-pricing__ornament--left" aria-hidden="true"></div>
     <div class="vi-pricing__ornament vi-pricing__ornament--right" aria-hidden="true"></div>
@@ -192,9 +215,13 @@ $pricingPlans = [
 
                         <!-- CTA -->
                         <a
-                            href="#"
+                            href="#vi-consultation-modal"
                             class="vi-pricing__button
                             <?= $plan['featured'] ? 'vi-pricing__button--featured' : '' ?>"
+                            data-consultation-open
+                            data-pricing-plan-id="<?= esc($plan['plan_id'], 'attr') ?>"
+                            data-plan-price="<?= esc($plan['analytics_price'], 'attr') ?>"
+                            data-button-id="<?= esc($plan['button_id'], 'attr') ?>"
                             aria-label="<?= esc(lang('Website.pricing_choose_plan_aria', [$plan['name']])) ?>"
                         >
                             <span><?= esc(lang('Website.pricing_choose_plan')) ?></span>
@@ -280,30 +307,28 @@ $pricingPlans = [
 .vi-pricing__ornament::after {
     position: absolute;
     content: "";
-    inset: 20px;
-    border: 1px solid rgba(197, 161, 91, .10);
+    border: 1px solid rgba(197, 161, 91, .08);
     border-radius: 50%;
+    inset: 18px;
 }
 
 .vi-pricing__ornament::after {
-    inset: 48px;
-    transform: rotate(45deg);
-    border-radius: 25%;
+    inset: 38px;
 }
 
 .vi-pricing__ornament--left {
-    left: -210px;
+    left: -175px;
 }
 
 .vi-pricing__ornament--right {
-    right: -210px;
+    right: -175px;
 }
 
 /* Header */
 
 .vi-pricing__header {
     max-width: 760px;
-    margin: 0 auto 66px;
+    margin: 0 auto 64px;
     text-align: center;
 }
 
@@ -311,36 +336,32 @@ $pricingPlans = [
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 15px;
-    margin-bottom: 21px;
+    gap: 14px;
+    margin-bottom: 18px;
     color: var(--vi-price-champagne);
-    font-family: Inter, sans-serif;
     font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 4px;
+    font-weight: 700;
+    letter-spacing: .22em;
+    text-transform: uppercase;
 }
 
 .vi-pricing__eyebrow-line {
-    width: 37px;
+    width: 32px;
     height: 1px;
-    background: linear-gradient(90deg, transparent, var(--vi-price-gold));
-}
-
-.vi-pricing__eyebrow-line:last-child {
-    transform: rotate(180deg);
+    background: var(--vi-price-gold);
 }
 
 .vi-pricing__title {
     margin: 0;
     color: var(--vi-price-ivory);
-    font-family: "Cormorant Garamond", serif;
-    font-size: clamp(39px, 5vw, 57px);
+    font-family: inherit;
+    font-size: clamp(34px, 4.2vw, 52px);
     font-weight: 600;
-    line-height: 1.12;
+    line-height: 1.2;
+    letter-spacing: -.035em;
 }
 
 .vi-pricing__title span {
-    display: block;
     color: var(--vi-price-champagne);
 }
 
@@ -348,147 +369,127 @@ $pricingPlans = [
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: 13px;
     margin: 22px auto;
 }
 
 .vi-pricing__divider > span:not(.vi-pricing__divider-symbol) {
-    width: 65px;
+    width: 48px;
     height: 1px;
-    background: linear-gradient(90deg, transparent, var(--vi-price-gold));
-}
-
-.vi-pricing__divider > span:last-child {
-    transform: rotate(180deg);
+    background: rgba(197, 161, 91, .55);
 }
 
 .vi-pricing__divider-symbol {
-    color: var(--vi-price-champagne);
+    color: var(--vi-price-gold);
     font-size: 19px;
 }
 
 .vi-pricing__description {
-    max-width: 590px;
+    max-width: 620px;
     margin: 0 auto;
     color: var(--vi-price-muted);
-    font-family: Inter, sans-serif;
-    font-size: 14px;
-    line-height: 1.9;
+    font-size: 15px;
+    line-height: 1.8;
 }
 
-/* Cards Grid */
+/* Pricing Grid */
 
 .vi-pricing__grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: center;
-    gap: 27px;
+    align-items: stretch;
+    gap: 24px;
 }
 
-/* Individual Card */
+/* Pricing Card */
 
 .vi-pricing__card {
     position: relative;
     display: flex;
     min-width: 0;
-    flex-direction: column;
-    overflow: visible;
-    padding: 2px;
-    border: 1px solid rgba(197, 161, 91, .52);
-    border-radius: 13px;
-    background: linear-gradient(145deg, rgba(197, 161, 91, .13), rgba(11, 18, 32, .96) 42%);
-    transition: border-color .35s ease, transform .35s ease, box-shadow .35s ease;
+    border: 1px solid rgba(197, 161, 91, .22);
+    border-radius: 12px;
+    background: linear-gradient(
+        155deg,
+        rgba(22, 37, 60, .96),
+        rgba(10, 19, 34, .98)
+    );
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .18);
+    transition:
+        transform .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease;
 }
 
 .vi-pricing__card:hover {
     transform: translateY(-7px);
-    border-color: var(--vi-price-champagne);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, .25);
+    border-color: rgba(229, 204, 145, .65);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, .30);
+}
+
+.vi-pricing__card--featured {
+    border-color: rgba(229, 204, 145, .78);
+    background:
+        radial-gradient(circle at 50% 0%, rgba(197, 161, 91, .13), transparent 45%),
+        linear-gradient(155deg, #1C2B43, #0B1729);
+    box-shadow:
+        0 20px 55px rgba(0, 0, 0, .25),
+        0 0 35px rgba(197, 161, 91, .08);
 }
 
 .vi-pricing__card-inner {
     position: relative;
     z-index: 2;
     display: flex;
-    height: 100%;
-    min-height: 440px;
+    flex: 1;
     flex-direction: column;
     align-items: center;
-    padding: 36px 25px 28px;
-    border-radius: 11px;
-    background: linear-gradient(155deg, #121C2D, #0B1422 75%);
+    width: 100%;
+    padding: 38px 30px 32px;
     text-align: center;
-}
-
-/* Featured Card */
-
-.vi-pricing__card--featured {
-    z-index: 3;
-    border: 1px solid var(--vi-price-champagne);
-    background: linear-gradient(145deg, #E5CC91, #A97B36 50%, #E5CC91);
-    box-shadow:
-        0 0 0 1px rgba(229, 204, 145, .18),
-        0 0 35px rgba(197, 161, 91, .19),
-        0 24px 65px rgba(0, 0, 0, .25);
-}
-
-.vi-pricing__card--featured .vi-pricing__card-inner {
-    min-height: 470px;
-    padding-top: 45px;
-    background:
-        radial-gradient(ellipse at 50% 0%, rgba(65, 91, 137, .45), transparent 65%),
-        linear-gradient(155deg, #192B49, #101C31);
-}
-
-.vi-pricing__card--featured:hover {
-    box-shadow:
-        0 0 40px rgba(197, 161, 91, .26),
-        0 25px 70px rgba(0, 0, 0, .30);
 }
 
 /* Popular Label */
 
 .vi-pricing__popular {
     position: absolute;
-    z-index: 5;
-    top: -15px;
+    z-index: 4;
+    top: -14px;
     left: 50%;
     display: flex;
     align-items: center;
     gap: 9px;
-    padding: 8px 19px;
-    border: 1px solid #F0DCA7;
+    padding: 7px 18px;
+    border: 1px solid rgba(229, 204, 145, .7);
     border-radius: 30px;
-    background: linear-gradient(120deg, #A77B3A, #E5CC91, #A77B3A);
-    color: #1B1A16;
-    font-family: Inter, sans-serif;
-    font-size: 9px;
+    color: #111B2B;
+    background: linear-gradient(110deg, #C5A15B, #E5CC91);
+    font-size: 10px;
     font-weight: 800;
-    letter-spacing: 1.2px;
+    letter-spacing: .12em;
     white-space: nowrap;
     transform: translateX(-50%);
-    box-shadow: 0 5px 18px rgba(0, 0, 0, .25);
+    box-shadow: 0 5px 18px rgba(197, 161, 91, .22);
 }
 
-.vi-pricing__popular span {
-    font-size: 11px;
-}
-
-/* Icons */
+/* Decorative Icon */
 
 .vi-pricing__icon {
-    display: grid;
-    width: 59px;
-    height: 59px;
-    place-items: center;
-    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(197, 161, 91, .34);
+    border-radius: 50%;
     color: var(--vi-price-champagne);
+    background: rgba(197, 161, 91, .07);
 }
 
 .vi-pricing__icon svg {
-    width: 53px;
-    height: 53px;
-    overflow: visible;
+    width: 43px;
+    height: 43px;
     stroke: currentColor;
     stroke-width: 1.5;
     stroke-linecap: round;
@@ -496,89 +497,89 @@ $pricingPlans = [
 }
 
 .vi-pricing__card--featured .vi-pricing__icon {
-    color: #F0DDAA;
+    border-color: rgba(229, 204, 145, .65);
+    background: rgba(197, 161, 91, .13);
+    box-shadow: 0 0 25px rgba(197, 161, 91, .12);
 }
 
+/* Package Details */
+
 .vi-pricing__position {
-    margin-bottom: 8px;
-    color: var(--vi-price-gold);
-    font-family: Inter, sans-serif;
+    margin-bottom: 9px;
+    color: var(--vi-price-champagne);
     font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 2px;
+    font-weight: 700;
+    letter-spacing: .18em;
     text-transform: uppercase;
 }
 
 .vi-pricing__plan-name {
-    min-height: 57px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0;
+    min-height: 58px;
+    margin: 0 0 20px;
     color: var(--vi-price-ivory);
-    font-family: "Cormorant Garamond", serif;
-    font-size: clamp(22px, 2vw, 27px);
+    font-size: 21px;
     font-weight: 600;
-    line-height: 1.2;
+    line-height: 1.4;
 }
-
-.vi-pricing__card--featured .vi-pricing__plan-name {
-    color: #F7E9C6;
-}
-
-/* Price */
 
 .vi-pricing__price {
     display: flex;
-    align-items: baseline;
+    align-items: flex-start;
     justify-content: center;
-    gap: 3px;
-    margin-top: 20px;
+    gap: 4px;
     color: var(--vi-price-champagne);
-    font-family: "Cormorant Garamond", serif;
 }
 
 .vi-pricing__currency {
-    font-size: 29px;
-    font-weight: 500;
+    padding-top: 9px;
+    font-size: 19px;
+    font-weight: 600;
 }
 
 .vi-pricing__amount {
-    font-size: clamp(45px, 4vw, 55px);
-    font-weight: 600;
-    letter-spacing: -1px;
-    line-height: 1;
+    font-family: inherit;
+    font-size: clamp(38px, 4vw, 48px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -.04em;
 }
 
 .vi-pricing__price-caption {
     margin-top: 9px;
     color: var(--vi-price-muted);
-    font-family: Inter, sans-serif;
     font-size: 11px;
-    letter-spacing: .5px;
+    letter-spacing: .06em;
 }
-
-/* Divider */
 
 .vi-pricing__card-divider {
-    width: 70%;
+    width: 100%;
     height: 1px;
-    margin: 25px auto 18px;
-    background: linear-gradient(90deg, transparent, rgba(197, 161, 91, .65), transparent);
+    margin: 26px 0 22px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(197, 161, 91, .35),
+        transparent
+    );
 }
 
-/* Feature Placeholder */
+/* Features */
 
 .vi-pricing__features {
+    display: flex;
+    flex: 1;
+    align-items: flex-start;
+    justify-content: center;
     width: 100%;
-    min-height: 67px;
-    margin-bottom: 20px;
+    min-height: 75px;
+    margin-bottom: 25px;
 }
 
 .vi-pricing__features ul {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 13px;
+    width: 100%;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -587,82 +588,94 @@ $pricingPlans = [
 
 .vi-pricing__features li {
     display: flex;
-    gap: 10px;
     align-items: flex-start;
+    gap: 10px;
     color: var(--vi-price-muted);
-    font-family: Inter, sans-serif;
-    font-size: 12px;
-    line-height: 1.6;
+    font-size: 13px;
+    line-height: 1.65;
 }
 
 .vi-pricing__features li span {
+    flex-shrink: 0;
     color: var(--vi-price-champagne);
 }
 
 .vi-pricing__pending {
-    max-width: 225px;
-    margin: 0 auto;
-    color: #B9B2A5;
-    font-family: Inter, sans-serif;
-    font-size: 11px;
+    max-width: 230px;
+    margin: 0;
+    color: rgba(185, 178, 165, .72);
+    font-size: 12px;
     line-height: 1.7;
-    text-align: center;
+    font-style: italic;
 }
 
 /* CTA */
 
 .vi-pricing__button {
-    position: relative;
-    display: flex;
-    width: 100%;
-    min-height: 47px;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    margin-top: auto;
-    padding: 12px 16px;
-    border: 1px solid var(--vi-price-gold);
-    border-radius: 50px;
-    background: transparent;
+    gap: 16px;
+    width: 100%;
+    min-height: 49px;
+    padding: 12px 20px;
+    border: 1px solid rgba(197, 161, 91, .65);
+    border-radius: 5px;
     color: var(--vi-price-champagne);
-    font-family: Inter, sans-serif;
+    background: rgba(197, 161, 91, .06);
     font-size: 12px;
-    font-weight: 600;
-    letter-spacing: .4px;
+    font-weight: 700;
+    letter-spacing: .09em;
     text-decoration: none;
-    transition: background .3s ease, color .3s ease, box-shadow .3s ease;
+    text-transform: uppercase;
+    transition:
+        color .25s ease,
+        background .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease;
 }
 
 .vi-pricing__button:hover {
-    background: linear-gradient(110deg, #B58B4C, #E5CC91);
-    color: #151B26;
-    box-shadow: 0 5px 20px rgba(197, 161, 91, .2);
+    border-color: var(--vi-price-champagne);
+    color: #111B2B;
+    background: var(--vi-price-champagne);
+    box-shadow: 0 7px 22px rgba(197, 161, 91, .15);
 }
 
-.vi-pricing__button:focus-visible {
-    outline: 2px solid var(--vi-price-champagne);
-    outline-offset: 4px;
+.vi-pricing__button--featured {
+    border-color: var(--vi-price-gold);
+    color: #111B2B;
+    background: linear-gradient(110deg, #C5A15B, #E5CC91);
+}
+
+.vi-pricing__button--featured:hover {
+    border-color: #F1DDAA;
+    background: linear-gradient(110deg, #D6B978, #F1DDAA);
 }
 
 .vi-pricing__button-arrow {
-    font-size: 16px;
-    transition: transform .3s ease;
+    font-size: 17px;
+    line-height: 1;
+    transition: transform .25s ease;
 }
 
 .vi-pricing__button:hover .vi-pricing__button-arrow {
     transform: translateX(4px);
 }
 
-.vi-pricing__button--featured {
-    border-color: var(--vi-price-champagne);
-    background: linear-gradient(110deg, #B58B4C, #E5CC91);
-    color: #151B26;
-    box-shadow: 0 4px 18px rgba(197, 161, 91, .15);
-}
+/* Featured Glow */
 
-.vi-pricing__button--featured:hover {
-    background: linear-gradient(110deg, #E5CC91, #F7E7BD);
-    color: #111827;
+.vi-pricing__featured-glow {
+    position: absolute;
+    z-index: 0;
+    right: -30px;
+    bottom: -30px;
+    left: -30px;
+    height: 100px;
+    border-radius: 50%;
+    background: rgba(197, 161, 91, .08);
+    filter: blur(35px);
+    pointer-events: none;
 }
 
 /* Footer Note */
@@ -672,11 +685,10 @@ $pricingPlans = [
     align-items: center;
     justify-content: center;
     gap: 12px;
-    margin: 47px 0 0;
+    margin: 48px 0 0;
     color: var(--vi-price-muted);
-    font-family: Inter, sans-serif;
-    font-size: 11px;
-    letter-spacing: .7px;
+    font-size: 12px;
+    line-height: 1.7;
     text-align: center;
 }
 
@@ -684,61 +696,45 @@ $pricingPlans = [
     color: var(--vi-price-gold);
 }
 
-/* Tablet */
+/* Responsive */
 
 @media (max-width: 900px) {
 
     .vi-pricing {
-        padding: 85px 22px;
+        padding: 85px 22px 80px;
     }
 
     .vi-pricing__grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 24px;
-        align-items: stretch;
+        gap: 22px;
     }
 
     .vi-pricing__card--featured {
         grid-column: 1 / -1;
-        grid-row: 1;
-        width: min(100%, 460px);
+        width: calc(50% - 11px);
         justify-self: center;
     }
 
-    .vi-pricing__card-inner,
-    .vi-pricing__card--featured .vi-pricing__card-inner {
-        min-height: 440px;
-    }
-
-    .vi-pricing__card--featured .vi-pricing__card-inner {
-        min-height: 455px;
-    }
 }
-
-/* Mobile */
 
 @media (max-width: 600px) {
 
     .vi-pricing {
-        padding: 72px 19px 65px;
+        padding: 70px 18px 65px;
     }
 
     .vi-pricing__header {
-        margin-bottom: 49px;
+        margin-bottom: 48px;
     }
 
     .vi-pricing__eyebrow {
         gap: 9px;
         font-size: 9px;
-        letter-spacing: 2.5px;
+        letter-spacing: .16em;
     }
 
     .vi-pricing__eyebrow-line {
-        width: 25px;
-    }
-
-    .vi-pricing__title {
-        font-size: clamp(35px, 9vw, 44px);
+        width: 22px;
     }
 
     .vi-pricing__description {
@@ -746,35 +742,23 @@ $pricingPlans = [
     }
 
     .vi-pricing__grid {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: 1fr;
         gap: 35px;
+        max-width: 410px;
+        margin: 0 auto;
     }
 
-    .vi-pricing__card,
     .vi-pricing__card--featured {
         grid-column: auto;
-        grid-row: auto;
         width: 100%;
-        max-width: 410px;
-        justify-self: center;
     }
 
     .vi-pricing__card-inner {
-        min-height: 430px;
-        padding: 32px 25px 26px;
-    }
-
-    .vi-pricing__card--featured .vi-pricing__card-inner {
-        min-height: 450px;
-        padding-top: 40px;
+        padding: 35px 25px 28px;
     }
 
     .vi-pricing__plan-name {
-        font-size: 26px;
-    }
-
-    .vi-pricing__amount {
-        font-size: 52px;
+        min-height: auto;
     }
 
     .vi-pricing__footer-note {
@@ -807,3 +791,103 @@ $pricingPlans = [
 }
 
 </style>
+
+
+<script>
+(() => {
+    'use strict';
+
+    const section = document.getElementById('pricing');
+
+    if (
+        !section ||
+        section.dataset.analyticsInitialized === 'true'
+    ) {
+        return;
+    }
+
+    section.dataset.analyticsInitialized = 'true';
+
+    const endpoint = section.dataset.analyticsEndpoint;
+
+    const getCsrfInput = () => {
+        return document.querySelector(
+            '#vi-consultation-form input[type="hidden"][name^="csrf_"]'
+        );
+    };
+
+    document.addEventListener('click', async (event) => {
+        if (!(event.target instanceof Element)) {
+            return;
+        }
+
+        const button = event.target.closest(
+            '#pricing [data-consultation-open][data-pricing-plan-id]'
+        );
+
+        if (!button) {
+            return;
+        }
+
+        const planId = button.dataset.pricingPlanId;
+        const planPrice = button.dataset.planPrice;
+        const buttonId = button.dataset.buttonId;
+
+        const csrfInput = getCsrfInput();
+
+        if (
+            !endpoint ||
+            !planId ||
+            !planPrice ||
+            !buttonId ||
+            !csrfInput
+        ) {
+            return;
+        }
+
+        const payload = new FormData();
+
+        payload.append('plan_id', planId);
+        payload.append('plan_price', planPrice);
+        payload.append('button_id', buttonId);
+
+        payload.append(
+            'language',
+            window.location.pathname.split('/')[1] || 'en'
+        );
+
+        payload.append('page', window.location.pathname);
+        payload.append(csrfInput.name, csrfInput.value);
+
+        try {
+            const response = await fetch(endpoint, {
+                method: 'POST',
+                body: payload,
+                headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                credentials: 'same-origin'
+            });
+
+            const result = await response.json();
+
+            if (result.csrfHash) {
+                csrfInput.value = result.csrfHash;
+            }
+
+            if (!response.ok || result.status !== 'success') {
+                console.warn(
+                    'Pricing click analytics could not be recorded.'
+                );
+            }
+
+        } catch (error) {
+            // Analytics failure must never prevent the consultation popup.
+            console.warn('Pricing click tracking failed:', error);
+        }
+
+    }, true);
+
+})();
+</script>
